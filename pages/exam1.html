@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi 01 - KTLT Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="../index.html" class="logo">KTLT Review</a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Trang chủ</a>
+                <a href="structure.html" class="nav-link">Cấu trúc & Trọng số</a>
+                <a href="strategy.html" class="nav-link">Chiến lược</a>
+                <a href="exam1.html" class="nav-link active">Đề 01</a>
+                <a href="exam2.html" class="nav-link">Đề 02</a>
+                <a href="exam3.html" class="nav-link">Đề 03</a>
+                <a href="practice.html" class="nav-link">Luyện tập sâu</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="padding: 2rem 0; text-align: left;">
+            <h1>Đề Thi Mẫu Số 01</h1>
+            <p>Dạng bài tập trung vào vòng lặp break, sắp xếp giảm dần và hoán đổi bit cơ bản.</p>
+        </section>
+
+        <section class="pdf-container">
+            <iframe src="../HuongDan/DETHI_KTLT_Đề01.pdf"></iframe>
+        </section>
+
+        <section>
+            <h2 class="mb-4">Lời Giải Tham Khảo Chi Tiết</h2>
+
+            <!-- Phần I -->
+            <h3 style="color: var(--primary-color); margin-top: 2rem;">Phần I. Logic & Đọc hiểu (2.0đ)</h3>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 1: Lỗi biến chưa khởi tạo (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Lỗi:</strong> Biên dịch (Compile-time error).</p>
+                    <p><strong>Giải thích:</strong> Biến <code>int n</code> được khai báo nhưng chưa được gán giá trị
+                        (uninitialized). Java không cho phép sử dụng biến cục bộ chưa khởi tạo.</p>
+                    <p><strong>Sửa lỗi:</strong></p>
+                    <pre><code>int n = 0; // Gán giá trị ban đầu
+System.out.print(n);</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 2: Vòng lặp & Break (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>10 20 30 40 50</code></p>
+                    <p><strong>Giải thích:</strong></p>
+                    <ul>
+                        <li>Vòng lặp chạy từ i = 0 đến i = 4: Điều kiện <code>i > 4</code> sai, in ra phần tử.</li>
+                        <li>Tại i = 5: Điều kiện <code>i > 4</code> đúng -> <code>break</code> được thực thi -> Thoát
+                            vòng lặp ngay lập tức.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 3: Truyền tham trị (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>a=5 b=10</code></p>
+                    <p><strong>Giải thích:</strong> Java truyền tham trị (pass-by-value). Hàm <code>swapNumbers</code>
+                        chỉ hoán đổi trên bản sao (copy) của <code>a</code> và <code>b</code>, không ảnh hưởng đến biến
+                        gốc.</p>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 4: Toán tử tăng sau (x++) (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>y = 10</code></p>
+                    <p><strong>Giải thích:</strong></p>
+                    <ul>
+                        <li><code>x++ > 10</code>: Sử dụng giá trị cũ của x (10) để so sánh trước.</li>
+                        <li><code>10 > 10</code> là False.</li>
+                        <li>Toán tử ba ngôi trả về giá trị sau dấu hai chấm (:), tức là 10.</li>
+                        <li>(Sau đó x mới tăng lên 11).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phần II -->
+            <h3 style="color: var(--success-color); margin-top: 2rem;">Phần II. Viết chương trình (8.0đ)</h3>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 5: Tìm Max 3 số (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static int timMax(int a, int b, int c) {
+    int max = a;
+    if (b > max) {
+        max = b;
+    }
+    if (c > max) {
+        max = c;
+    }
+    return max;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 6: Xử lý Mảng & Sắp xếp giảm dần (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>a) Nhập mảng:</strong></p>
+                    <pre><code>public static void nhapMang(int[] a, Scanner sc) {
+    for (int i = 0; i < a.length; i++) {
+        System.out.print("a[" + i + "] = ");
+        a[i] = sc.nextInt();
+    }
+}</code></pre>
+                    <p><strong>b) Xuất mảng:</strong></p>
+                    <pre><code>public static void xuatMang(int[] a) {
+    for (int i = 0; i < a.length; i++) {
+        System.out.print(a[i] + " ");
+    }
+    System.out.println();
+}</code></pre>
+                    <p><strong>c) Sắp xếp giảm dần (Bubble Sort):</strong></p>
+                    <pre><code>public static void sapXepGiamDan(int[] a) {
+    int n = a.length;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            // So sánh phần tử trước < phần tử sau thì đổi chỗ
+            if (a[j] < a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 7: Đếm ký tự 'a' (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static int demKyTuA(String str) {
+    int count = 0;
+    if (str == null || str.isEmpty()) return 0;
+    
+    for (int i = 0; i < str.length(); i++) {
+        if (str.charAt(i) == 'a') {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 8: Hoán đổi 4 bit cao/thấp (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static byte hoanDoi4Bit(byte n) {
+    // 1. Tách 4 bit cao (AND 0xF0) và dịch phải 4
+    int highBits = (n & 0xF0);
+    int newLow = highBits >> 4;
+
+    // 2. Tách 4 bit thấp (AND 0x0F) và dịch trái 4
+    int lowBits = (n & 0x0F);
+    int newHigh = lowBits << 4;
+
+    // 3. Gộp lại bằng OR
+    return (byte) (newHigh | newLow);
+}</code></pre>
+                </div>
+            </div>
+
+        </section>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

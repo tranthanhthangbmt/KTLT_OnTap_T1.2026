@@ -1,0 +1,79 @@
+﻿GIÁO ÁN ÔN TẬP KỸ THUẬT LẬP TRÌNH (135 PHÚT)
+Mục tiêu:
+1. Nắm vững các lỗi sai thường gặp để lấy trọn 2.0 điểm Phần I.
+2. Thành thạo viết tay code 4 dạng bài cốt lõi để lấy 8.0 điểm Phần II.
+3. Chiến lược: Nhóm 3 sinh viên lên bảng xoay vòng liên tục.
+
+PHẦN 1: CHIẾN LƯỢC & TỔNG HỢP LỖI (20 Phút)
+Hoạt động: Giảng viên tóm tắt nhanh, sinh viên ghi chú lại các “từ khóa” để tránh mất điểm oan. Không sa đà vào làm bài tập nhỏ lẻ.
+1. Chiến thuật làm bài (5 phút)
+• Nguyên tắc vàng: Ưu tiên làm Phần II (Viết code) trước, đặc biệt là câu Hàm cơ bản và Mảng để chắc chắn có 4-6 điểm, sau đó mới quay lại làm trắc nghiệm/logic.
+• Lưu ý đề bài: Các đề thường lặp lại cấu trúc, hãy học thuộc các “khuôn mẫu” (template) code chuẩn.
+2. Tổng hợp “Bẫy” logic & Lỗi thường gặp (15 phút)
+Giảng viên viết bảng tóm tắt này để sinh viên đối chiếu nhanh:
+Dạng Lỗi / LogicDấu hiệu nhận biếtCách xử lý / Kết quảBiến chưa khởi tạoKhai báo int n; hoặc String s; rồi in ra ngay mà chưa gán giá trị.LỖI BIÊN DỊCH (Compile Error). Biến local bắt buộc phải có giá trị ban đầu (VD: n=0).BreakGặp lệnh break; trong vòng lặp.Thoát ngay lập tức khỏi vòng lặp đó.ContinueGặp lệnh continue; trong vòng lặp.Bỏ qua các lệnh bên dưới nó, nhảy sang lần lặp tiếp theo (i++).Truyền tham trịGọi hàm hoán đổi swap(a,b) nhưng in ra biến a,b ở hàm main.Giá trị KHÔNG ĐỔI. Hàm chỉ đổi bản sao, không đổi biến gốc.Tiền tố (++x)y = (++x > 10) ? ...Tăng trước, so sánh sau. (x tăng rồi mới so sánh).Hậu tố (x++)y = (x++ > 10) ? ...So sánh trước, tăng sau. (Lấy x cũ so sánh, xong mới tăng x).
+PHẦN 2: THỰC CHIẾN VIẾT CODE TRÊN BẢNG (115 Phút)
+Quy tắc: Chia lớp thành các nhóm 3 người. Mỗi lượt gọi 3 sinh viên lên bảng. Mỗi người làm một biến thể của đề thi để bao quát hết các dạng bài trong tài liệu.
+VÒNG 1: KHỞI ĐỘNG - HÀM CƠ BẢN & NHẬP XUẤT MẢNG (30 Phút)
+Mục tiêu: Lấy chắc 2.0 điểm câu 5 và 1.0 điểm nhập xuất câu 6.
+• Lượt 1: Các hàm tính toán cơ bản (Câu 5)
+o SV 1 (Đề 01): Viết hàm timMax(int a, int b, int c) tìm số lớn nhất trong 3 số.
+o SV 2 (Đề 02): Viết hàm timMin(int a, int b, int c) tìm số nhỏ nhất trong 3 số.
+o SV 3 (Đề 03): Viết hàm tinhTongChan(int n) tính tổng các số chẵn từ 0 đến n.
+o Giảng viên sửa: Chú ý lỗi logic if lồng nhau hoặc quên return.
+• Lượt 2: Hàm Nhập/Xuất Mảng (Câu 6a, 6b)
+o SV 1: Viết hàm nhapMang(int[] a, int n) nhập từ bàn phím sử dụng Scanner.
+o SV 2: Viết hàm xuatMang(int[] a, int n) in mảng ra màn hình trên cùng 1 dòng.
+o SV 3: Viết hàm main khai báo mảng, nhập n và gọi 2 hàm trên.
+o Giảng viên sửa: Chú ý lỗi quên import java.util.Scanner hoặc sai chỉ số mảng i < n.
+
+VÒNG 2: TRỌNG TÂM - XỬ LÝ MẢNG & THUẬT TOÁN SẮP XẾP (35 Phút)
+Mục tiêu: Đây là phần quan trọng nhất. Đề bài cấm dùng hàm có sẵn, bắt buộc code tay thuật toán.
+• Lượt 3: Thuật toán Sắp xếp (Bubble Sort) (Câu 6c)
+o SV 1 (Đề 02): Viết hàm sapXepTangDan(int[] a, int n) sắp xếp mảng tăng dần (Không dùng Arrays.sort).
+o SV 2 (Đề 01): Viết hàm sapXepGiamDan(int[] a, int n) sắp xếp mảng giảm dần.
+o SV 3 (Đề 03 - Dạng phụ): Viết hàm tinhTongMang(int[] a, int n) tính tổng tất cả phần tử trong mảng.
+• Giảng viên chốt kiến thức (Quan trọng):
+o Vẽ sơ đồ 2 vòng lặp lồng nhau của Bubble Sort lên bảng.
+o Nhắc sinh viên: Tăng dần thì if (a[i] > a[j]), Giảm dần thì if (a[i] < a[j]). Chỉ cần đổi dấu là xong.
+
+VÒNG 3: XỬ LÝ CHUỖI (25 Phút)
+Mục tiêu: Lấy 2.0 điểm Câu 7. Dạng bài này thường dễ hơn mảng.
+• Lượt 4: Thao tác duyệt chuỗi
+o SV 1 (Đề 01): Viết hàm demKyTuA(String str) đếm số lần ký tự ‘a’ xuất hiện trong chuỗi.
+o SV 2 (Đề 02): Viết hàm thayTheKyTu(String str) thay thế tất cả ký tự ‘a’ thành ‘x’ (Lưu ý: String bất biến, phải cộng chuỗi mới).
+o SV 3 (Đề 03): Viết hàm demTu(String str) đếm số từ trong chuỗi (Cách đơn giản: đếm khoảng trắng + 1).
+• Giảng viên sửa:
+o Nhắc hàm length() của chuỗi có ngoặc đơn (), khác với length của mảng.
+o Nhắc cách so sánh ký tự: dùng == cho char (ví dụ str.charAt(i) == 'a').
+
+VÒNG 4: NÂNG CAO - THAO TÁC BIT (25 Phút)
+Mục tiêu: Câu phân loại điểm 9-10 (Câu 8). Nếu sinh viên yếu, có thể bỏ qua để kiểm tra lại code các phần trước.
+• Lượt 5: Các phép toán Bitwise
+o SV 1 (Đề 01): Viết hàm swapHighLow4Bits(byte n) hoán đổi 4 bit cao và 4 bit thấp (Dùng mặt nạ 0xF0 và 0x0F).
+o SV 2 (Đề 02): Viết hàm swapOddEvenBits(int n) hoán đổi bit chẵn và lẻ (Dùng mặt nạ 0xAAAA... và 0x5555...).
+o SV 3 (Đề 03): Viết hàm reverseBits(byte n) đảo ngược thứ tự các bit của byte (Dùng vòng lặp 8 lần).
+• Giảng viên gợi ý:
+o Đây là câu khó nhớ. Mẹo: Hãy nhớ các con số Hexa mặt nạ: F0, 0F, AA, 55.
+o Nếu bí quá vào phòng thi: Hãy viết khung hàm, khai báo biến, viết comment ý tưởng (vẫn có thể được điểm thành phần).
+
+TỔNG KẾT & DẶN DÒ (10 Phút)
+1. Soát lỗi cú pháp (5 phút cuối): Giảng viên yêu cầu cả lớp nhìn lại bảng code lần cuối và tìm các lỗi “ngớ ngẩn”:
+o Thiếu dấu chấm phẩy ;.
+o Thiếu dấu ngoặc nhọn } của hàm.
+o Nhầm lẫn print (in liền) và println (xuống dòng).
+2. Bước tiếp theo cho sinh viên:
+o “Về nhà, hãy lấy giấy trắng ra, tự viết lại 3 hàm: Sắp xếp nổi bọt, Thay thế chuỗi, và Hoán đổi bit. Nếu viết được mà không nhìn tài liệu, các bạn chắc chắn qua môn.”
+
+
+
+
+
+
+Page 2 of 2
+
+
+
+
+
+

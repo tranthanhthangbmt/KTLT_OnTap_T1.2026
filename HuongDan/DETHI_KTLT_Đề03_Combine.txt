@@ -1,0 +1,650 @@
+TRƯỜNG ĐẠI HỌC ĐÔNG Á
+
+KHOA CÔNG NGHỆ THÔNG TIN
+
+CẤU TRÚC ĐỀ THI KẾT THÚC HỌC PHẦN
+
+Học phần: Kỹ thuật lập trình.
+Hình thức thi: Tự luận.
+
+Thời gian thi: 90 phút
+
+Được sử dụng tài liệu khi làm bài
+
+X  Không được sử dụng tài liệu khi làm bài
+
+PHẦN 1: CÁC YÊU CẦU CỦA CẤU TRÚC ĐỀ THI NHẰM ĐÁP ỨNG CÁC CHUẨN
+ĐẦU RA CỦA HỌC PHẦN.
+
+Lưu ý: phần này phải thống nhất thông tin với nội dung đã nêu trong đề cương chi tiết của học
+phần
+
+
+Ký
+hiệu
+CĐR
+
+(1)
+
+CLO1
+
+CLO2
+
+CLO3
+
+Nội dung CĐR
+
+(2)
+
+Có khả năng phát
+hiện lỗi và sửa lỗi
+chương trình.
+
+Vận  dụng  được
+thuật toán cơ bản
+và cấu trúc dữ liệu
+để giải quyết bài
+toán cụ thể.
+
+Có tư duy sáng tạo
+để xây dựng thuật
+toán và cài đặt
+chương trình.
+
+Hình thức kiểm tra đánh giá
+
+(3)
+
+1. Trình bày được từ khóa java, tên,
+hằng, biến, mảng,..
+
+2. Trình bày được các phép toán so
+sánh, logic, thứ tự ưu tiên của các phép
+toán, phép toán tăng/giảm, câu lệnh gán
+và biểu thức gán.
+
+1. Vận dụng được các toán tử điều
+khiển, câu lệnh điều khiển: lệnh điều
+kiện, lệnh lặp,..
+
+2. Vận dụng xây dựng được hàm, sửa
+lỗi được một chương trình bằng java.
+
+1. Ứng dụng được thuật toán để giải
+quyết các bài toán lập trình.
+
+2. Vận dụng giải quyết các bài toán lập
+trình bằng ngôn ngữ java.
+
+Tổng
+
+Số  lượng
+câu hỏi cần
+cho 1 đề thi
+
+(4)
+
+4
+
+2
+
+2
+
+4.0
+
+Điểm số tối
+thiểu (mức
+đạt CĐR)
+
+(5)
+
+1.0
+
+2.0
+
+1.0
+
+10
+
+Điểm
+số tối
+đa
+
+(6)
+
+2.0
+
+4.0
+
+4.0
+
+Chú thích các cột
+
+1. Ký hiệu của các chuẩn đầu ra (CLO)
+
+2. Nội dung của chuẩn đầu ra tương ứng
+
+3. Hình thức kiểm tra, đánh giá có thể là: tự luận, trắc nghiệm, vấn đáp, thực hành trên máy
+tính, thực hành tại xưởng, thực hành tại phòng thí nghiệm, dự án, đố án, báo cáo, thuyết trình,
+
+... Hình thức kiểm tra đánh giá phải thống nhất với đề cương chi tiết của học phần.
+
+4. Số lượng câu hỏi cần thiết cho 1 đề thi để đảm bài đánh giá được CĐR đó.
+
+5. Điểm số tối thiểu (mức đạt CĐR) là điểm số ít nhất người học cần đạt được để đảm bảo đạt
+được CĐR đó. Tổng cộng điểm số tối thiểu của một đề thi không được dưới 4 điểm.
+
+6. Điểm số tối đa là điểm số tối đa của CĐR đó. Tổng cộng điểm số tối đa của một đề thi
+không được trên 10 điểm .
+
+
+NGƯỜI DUYỆT
+
+Đà Nẵng, ngày … tháng … năm …
+
+GIẢNG VIÊN/NHÓM BIÊN SOẠN
+
+
+PHẦN 2: NGÂN HÀNG CÂU HỎI ĐÁNH GIÁ CHUẨN ĐẦU RA CỦA HỌC PHẦN
+
+
+TRƯỜNG ĐẠI HỌC ĐÔNG Á
+
+KHOA CÔNG NGHỆ THÔNG TIN
+
+NGÂN HÀNG CÂU HỎI THI KẾT THÚC
+HỌC PHẦN
+
+Học phần: Kỹ thuật lập trình
+
+Hình thức thi: Tự luận
+
+
+TT
+(1)
+I
+
+1
+
+Nội dung câu hỏi
+(2)
+
+Chuẩn đầu ra 1: Có khả năng phát hiện lỗi và sửa lỗi chương trình.
+
+Hãy cho biết kết quả thực hiện đoạn chương trình sau có lỗi không? Giải thích
+và sửa lỗi?
+
+int n;
+System.out.print(n);
+
+Điểm
+(3)
+
+0.5
+
+Cấp độ
+(4)
+
+A
+
+
+Đáp án:
+
+2  Hãy cho biết kết quả thực hiện đoạn chương trình sau? Giải thích?
+int n = 10;
+
+int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+
+for(int i = 0; i < n; i++){
+if(i > 4) {
+
+break;
+
+0.25
+
+0.25
+
+0.5   A
+
+}
+
+System.out.print(arr[i] + " ");
+
+}
+
+
+Đáp án:
+
+3  Hãy cho biết kết quả gọi hàm swapNumbers, giá trị biến a và biến b có đổi cho
+nhau không? Giải thích?
+
+public class HoanDoi{
+
+public static void main(String[] args) {
+int a = 5, b = 10;
+swapNumbers(a, b);
+
+System.out.println("a=" + a + ", b=" + b);
+
+0.25
+
+0.25
+
+0.5   A
+
+}
+
+public static void swapNumbers(int x, int y){
+int temp = x;//tạo biến trung gian
+
+x = y;
+
+y = temp;
+
+}
+
+}
+
+
+Đáp án:
+
+0.25
+
+0.25
+
+
+4  Cho đoạn mã như bên dưới. Hãy xác định giá trị của biến y? Giải thích?
+
+int x = 10;
+
+int y = (x++ > 10) ? 5 : 10;
+
+System.out.print(y);
+
+0.5   A
+
+
+II
+1
+
+2
+
+III
+1
+
+2
+
+Đáp án:
+
+Chuẩn đầu ra 2: Vận dụng được thuật toán cơ bản và cấu trúc dữ liệu để giải
+quyết bài toán cụ thể.
+
+Xây dựng hàm tìm giá trị lớn nhất trong 3 số nguyên cho trước.
+
+Đáp án:
+
+Cho mảng số nguyên a có n phần tử. Viết chương trình thực hiện các thao tác
+trên mảng a như sau:
+
+a) (0.5 điểm) Viết hàm nhập giá trị cho từng phần tử mảng a.
+
+b) (0.5 điểm) Viết hàm xuất các phần tử trong mảng a.
+
+c) (1.0 điểm) Sắp xếp mảng a theo thứ tự giảm dần và hiển thị kết quả sau khi
+sắp xếp (không sử dụng hàm sắp xếp có sẵn trong java).
+
+Đáp án:
+
+Chuẩn đầu ra 3: Có tư duy sáng tạo để xây dựng thuật toán và cài đặt chương
+trình.
+
+Viết hàm đếm số lần xuất hiện ký tự 'a' trong chuỗi cho trước.
+
+Đáp án:
+
+Viết chương trình hoán đổi 4 bit cao và 4 bit thấp của một số n kiểu byte.
+
+Ví dụ: byte n = 22, được biểu diễn dạng nhị phân như sau: 00010110 (thêm 3 số
+0 vào đầu để thấy được 4 bit cao và 4 bit thấp). Phần 4 bit cao 0001 và 4 bit thấp
+0110. Sau khi hoán đổi 4 bit cao và 4 bit thấp sẽ tạo thành số nhị phân như sau:
+01100001 số này có giá trị bằng 97. Vậy số 22 sau khi thực hiện hoán đổi 4 bit
+cao  và 4 bit thấp cho nhau giá trị bằng 97.
+
+Đáp án:
+
+0.25
+
+0.25
+
+2.0   B
+
+0.5
+
+1.5
+
+2.0   B
+
+0.5
+
+0.5
+
+1.0
+
+2.0   B
+
+0.5
+
+1.5
+
+2.0   C
+
+2.0
+
+Chú thích các cột
+
+1. Số thứ tự của CĐR và câu hỏi trong CĐR
+
+2. Nội dung câu hỏi và đáp án:
+
+- Nội dung câu hỏi phải đầy đủ, dễ hiểu, rõ ràng các ý. Nếu có hình ảnh, bảng biểu, đồ thị phải định
+dạng bằng hình ảnh có màu sắc tương phản để dễ dàng nhìn thấy khi in trắng đen.
+
+- Nội dung đáp án phải tương ứng với các tiêu chí đánh giá chuẩn đầu ra đó. Đáp án phải đánh giá
+đầy đủ các ý của câu hỏi và đảm bảo đo lường được.
+
+3. Điểm: là điểm tối đa của câu hỏi/ đáp án
+
+4. Cấp độ: là cấp độ đánh giá của câu hỏi: câu hỏi cấp độ Nhận biết/Thông hiểu ký hiệu: A. Câu hỏi
+cấp độ Vận dụng, Phân tích:ký hiệu B. Câu hỏi cấp độ Đánh giá, Sáng tạo: ký hiệu C
+
+Đà Nẵng, ngày … tháng … năm …
+
+NGƯỜI DUYỆT                 GIẢNG VIÊN/NHÓM BIÊN SOẠN
+
+
+ĐỀ THI HỌC PHẦN: KỸ THUẬT LẬP TRÌNH
+THỜI GIAN: 90 PHÚT
+
+ĐỀ SỐ 01
+
+KHÔNG ĐƯỢC SỬ DỤNG TÀI LIỆU
+Phần I. LOGIC VÀ ĐỌC HIỂU MÃ NGUỒN
+
+Câu 1. (0.5 điểm) Hãy cho biết kết quả thực hiện đoạn chương trình sau có lỗi không? Giải
+thích và sửa lỗi?
+
+int n;
+System.out.print(n);
+
+Câu 2. (0.5 điểm) Hãy cho biết kết quả thực hiện đoạn chương trình sau? Giải thích?
+
+int n = 10;
+
+int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+
+for(int i = 0; i < n; i++){
+if(i           > 4) {
+
+break;
+
+}
+
+System.out.print(arr[i] + " ");
+
+}
+
+Câu 3. (0.5 điểm) Hãy cho biết kết quả gọi hàm swapNumbers, giá trị biến a và biến b có đổi
+
+cho nhau không? Giải thích?
+
+public class HoanDoi{
+
+public static void main(String[] args) {
+int a = 5, b = 10;
+swapNumbers(a, b);
+
+System.out.println("a=" + a + ", b=" + b);
+
+}
+
+public static void swapNumbers(int x, int y){
+
+int temp = x;//tạo biến trung gian
+
+x = y;
+
+y = temp;
+
+}
+
+}
+
+Câu 4. (0.5 điểm) Cho đoạn mã như bên dưới. Hãy xác định giá trị của biến y? Giải thích?
+
+int x = 10;
+
+int y = (x++ > 10) ? 5 : 10;
+
+System.out.print(y);
+
+Sinh viên không sử dụng tài liệu, cán bộ coi thi không giải thích gì thêm
+
+
+Phần II. VIẾT CHƯƠNG TRÌNH
+
+Câu 5. (2.0 điểm) Xây dựng hàm tìm giá trị lớn nhất trong 3 số nguyên cho trước.
+
+Câu 6. (2.0 điểm) Cho mảng số nguyên a có n phần tử. Viết chương trình thực hiện các thao
+tác trên mảng a như sau:
+
+a) (0.5 điểm) Viết hàm nhập giá trị cho từng phần tử mảng a.
+
+b) (0.5 điểm) Viết hàm xuất các phần tử trong mảng a.
+
+c) (1.0 điểm) Sắp xếp mảng a theo thứ tự giảm dần và hiển thị kết quả (không sử dụng hàm
+sắp xếp có sẵn trong java).
+
+Câu 7. (2.0 điểm) Viết hàm đếm số lần xuất hiện ký tự ‘a’ trong chuỗi cho trước.
+
+Câu 8. (2.0 điểm) Viết chương trình hoán đổi 4 bit cao và 4 bit thấp của một số n kiểu byte.
+
+Ví dụ: byte n = 22, được biểu diễn dạng nhị phân như sau: 00010110 (thêm 3 số 0 vào đầu để
+thấy được 4 bit cao và 4 bit thấp). Phần 4 bit cao 0001 và 4 bit thấp 0110. Sau khi hoán đổi 4
+bit cao và 4 bit thấp sẽ tạo thành số nhị phân như sau: 01100001 số này có giá trị bằng 97. Vậy
+số 22 sau khi thực hiện hoán đổi 4 bit cao và 4 bit thấp cho nhau giá trị bằng 97.
+
+– Hết –
+
+Sinh viên không sử dụng tài liệu, cán bộ coi thi không giải thích gì thêm
+
+
+ĐỀ THI HỌC PHẦN: KỸ THUẬT LẬP TRÌNH
+THỜI GIAN: 90 PHÚT
+
+ĐỀ SỐ 02
+
+KHÔNG ĐƯỢC SỬ DỤNG TÀI LIỆU
+Phần I. LOGIC VÀ ĐỌC HIỂU MÃ NGUỒN
+
+Câu 1. (0.5 điểm) Đoạn code sau khi chạy chương trình có lỗi không? Giải thích và sửa lỗi.
+
+int[] arr = new int[10];
+for(int             i = 0; i <= 10; i++){
+
+System.out.print(arr[i] + " ");
+
+}
+
+Câu 2. (0.5 điểm) Cho đoạn code bên dưới, sau khi chạy chương trình in ra những giá trị
+nào? Giải thích.
+
+int n = 10;
+
+int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+
+for(int i = 0; i < n; i++){
+if(i          <= 4) {
+
+continue;
+
+}
+
+System.out.print(arr[i] + " ");
+
+}
+
+Câu 3. (0.5 điểm) Cho chương trình bên dưới. Chương trình bên dưới in ra hình gì? Giải
+
+thích?
+
+public class InHinh{
+
+public static void main(String[] args) {
+int n = 3;
+
+for (int i = 1; i <= n; i++) {
+
+for (int j = 1; j <= n; j++) {
+System.out.print("* ");
+
+}
+
+System.out.println();
+
+}
+
+}
+
+}
+
+Câu 4. (0.5 điểm) Tính giá trị của y bằng bao nhiêu?
+
+int x = 10;
+
+int y = (++x > 10) ? 5 : 10;
+
+System.out.print(y);
+
+Sinh viên không sử dụng tài liệu, cán bộ coi thi không giải thích gì thêm
+
+
+Phần II. VIẾT CHƯƠNG TRÌNH
+
+Câu 5. (2.0 điểm) Xây dựng hàm tìm giá trị nhỏ nhất trong 3 số nguyên cho trước.
+
+Câu 6. (2.0 điểm) Cho mảng số nguyên a có n phần tử. Viết chương trình thực hiện các thao
+tác trên mảng a như sau:
+
+a) (0.5 điểm) Viết hàm nhập giá trị cho từng phần tử mảng a.
+
+b) (0.5 điểm) Viết hàm xuất các phần tử trong mảng a.
+
+c) (1.0 điểm) Sắp xếp mảng a theo thứ tự tăng dần và hiển thị kết quả (không sử dụng hàm sắp
+xếp có sẵn trong java).
+
+Câu 7. (2.0 điểm) Viết hàm thay thế ký tự 'a' xuất hiện trong chuỗi cho trước thành ký tự 'x'.
+
+Câu 8. (2.0 điểm) Viết chương trình hoán đổi các bit chẵn và bit lẻ của một số nguyên, cụ
+thể (hoán đổi bit thứ 0 và bit thứ 1, hoán đổi bit thứ 2 và bit thứ3, ... cho nhau).
+
+Ví dụ: input n = 10 có biểu diễn nhị phân là 1010, sau khi hoán đổi các bit output: 0101 => in
+ra giá trị n = 5.
+
+Cho nguyên mẫu hàm: public static int swapOddEvenBits(int n).
+
+– Hết –
+
+Sinh viên không sử dụng tài liệu, cán bộ coi thi không giải thích gì thêm
+
+
+ĐỀ THI HỌC PHẦN: KỸ THUẬT LẬP TRÌNH
+THỜI GIAN: 90 PHÚT
+
+ĐỀ SỐ 03
+
+KHÔNG ĐƯỢC SỬ DỤNG TÀI LIỆU
+Phần I. LOGIC VÀ ĐỌC HIỂU MÃ NGUỒN
+
+Câu 1. (0.5 điểm) Đoạn code sau khi chạy chương trình có lỗi không? Giải thích và sửa lỗi.
+
+String s;
+System.out.print(s);
+
+Câu 2. (0.5 điểm) Đoạn code sau in ra màn hình thông tin gì? Giải thích.
+
+String str = "Chao sinh vien IT";
+for(int                   i = 0; i < str.length(); i++){
+
+if(i > 13){
+
+continue;
+
+}
+
+System.out.print(str.charAt(i));
+
+}
+
+Câu 3. (0.5 điểm) Cho chương trình bên dưới. Hỏi giá trị a, b sau khi gọi hàm hoán đổi
+
+swapNumbers, giá trị a và b có đổi cho nhau không? Giải thích?
+
+public class HoanDoi{
+
+public static void main(String[] args) {
+int a = 5, b = 10;
+swapNumbers(a, b);
+
+System.out.println("a=" + a + ", b=" + b);
+
+}
+
+public static void swapNumbers(int x, int y){
+
+int temp = x;//tạo biến trung gian
+
+x = y;
+
+y = temp;
+
+}
+
+}
+
+Câu 4. (0.5 điểm) Tính giá trị của y bằng bao nhiêu?
+
+int x = 20;
+
+String y = (x % 2 == 0) ? "So chan": "So le";
+System.out.println(y);
+
+Sinh viên không sử dụng tài liệu, cán bộ coi thi không giải thích gì thêm
+
+
+Phần II. VIẾT CHƯƠNG TRÌNH
+
+Câu 5. (2.0 điểm) Xây dựng hàm trả về tổng tất cả các số chẵn từ 0 tới n, với n là số nguyên
+cho                                                 trước. Ví dụ: n = 10, hàm trả về giá trị 30 là 
+tổng các số chẵn từ 0 tới 10.
+
+Câu 6. (2.0 điểm) Viết chương trình làm việc với mảng số nguyên a có n phần tử, chứa các
+số nguyên.
+
+a) (0.5 điểm) Viết hàm nhập giá trị ngẫu nhiên cho từng phần tử mảng a có giá trị từ 0 tới 100.
+
+b) (0.5 điểm) Viết hàm xuất các phần tử trong mảng a.
+
+c) (1.0 điểm) Viết hàm trả về tính tổng tất cả các phần tử trong mảng a.
+
+Câu 7. (2.0 điểm) Viết hàm đếm số từ xuất hiện trong chuỗi cho trước, giả sử giữa các từ
+trong chuỗi chỉ cách nhau 1 khoảng trắng, đầu và cuối chuỗi không có khoảng trống thừa.
+Ví dụ: Cho trước chuỗi str = "Hello world" có 2 từ.
+
+Câu 8. (2.0 điểm) Viết một chương trình java để đảo ngược các bit của một số n kiểu byte.
+Ví dụ: Cho số byte n = 42 biểu diễn nhị phân: 00101010 sau khi đảo ngược thứ tự các bit sẽ
+thành số nhị phân: 01010100 có giá trị là 84.
+
+– Hết –
+
+Sinh viên không sử dụng tài liệu, cán bộ coi thi không giải thích gì thêm
+

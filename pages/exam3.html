@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi 03 - KTLT Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="../index.html" class="logo">KTLT Review</a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Trang chủ</a>
+                <a href="structure.html" class="nav-link">Cấu trúc & Trọng số</a>
+                <a href="strategy.html" class="nav-link">Chiến lược</a>
+                <a href="exam1.html" class="nav-link">Đề 01</a>
+                <a href="exam2.html" class="nav-link">Đề 02</a>
+                <a href="exam3.html" class="nav-link active">Đề 03</a>
+                <a href="practice.html" class="nav-link">Luyện tập sâu</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="padding: 2rem 0; text-align: left;">
+            <h1>Đề Thi Mẫu Số 03</h1>
+            <p>Dạng bài tập trung vào lỗi Runtime mảng, tính tổng số chẵn và đảo ngược bit.</p>
+        </section>
+
+        <section class="pdf-container">
+            <iframe src="../HuongDan/DETHI_KTLT_Đề03.pdf"></iframe>
+        </section>
+
+        <section>
+            <h2 class="mb-4">Lời Giải Tham Khảo Chi Tiết</h2>
+
+            <!-- Phần I -->
+            <h3 style="color: var(--primary-color); margin-top: 2rem;">Phần I. Logic & Đọc hiểu (2.0đ)</h3>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 1: Lỗi tràn mảng (Runtime Error) (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Lỗi:</strong> Đoạn chương trình trên CÓ LỖI khi chạy (runtime error).</p>
+                    <p><strong>Giải thích:</strong></p>
+                    <ul>
+                        <li><code>int[] arr = new int[10];</code> tạo ra một mảng có 10 phần tử. Các chỉ số (index) hợp
+                            lệ là từ 0 đến 9.</li>
+                        <li>Vòng lặp <code>for(int i = 0; i <= 10; i++)</code> chạy từ i = 0 cho đến i = 10.</li>
+                        <li>Khi <code>i = 10</code>, chương trình cố gắng truy cập <code>arr[10]</code>, là một chỉ số
+                            không hợp lệ (nằm ngoài phạm vi của mảng).</li>
+                        <li>Lỗi này sẽ gây ra một <code>ArrayIndexOutOfBoundsException</code>.</li>
+                    </ul>
+                    <p><strong>Sửa lỗi:</strong> Sửa điều kiện lặp từ <code>i <= 10</code> thành <code>i < 10</code>
+                        (hoặc <code>i < arr.length</code>).</p>
+                    <pre><code>int[] arr = new int[10];
+for(int i = 0; i < 10; i++){ 
+    System.out.print(arr[i] + " ");
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 2: Vòng lặp & Continue (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>60 70 80 90 100</code></p>
+                    <p><strong>Giải thích:</strong></p>
+                    <ul>
+                        <li>Vòng lặp <code>for</code> chạy với <code>i</code> từ 0 đến 9.</li>
+                        <li>Lệnh <code>if(i <= 4)</code> sẽ đúng khi <code>i</code> là 0, 1, 2, 3, 4. Khi đó lệnh
+                            <code>continue</code> được thực thi (bỏ qua phần còn lại, sang vòng lặp kế tiếp).</li>
+                        <li>Do đó, <code>System.out.print</code> bị bỏ qua cho 5 phần tử đầu.</li>
+                        <li>Khi <code>i = 5, 6, 7, 8, 9</code>, điều kiện sai, lệnh in được thực hiện.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 3: Vòng lặp lồng nhau (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> In ra hình vuông 3x3 sao (*).</p>
+                    <pre><code>* * * 
+* * * 
+* * *</code></pre>
+                    <p><strong>Giải thích:</strong></p>
+                    <ul>
+                        <li>Vòng lặp ngoài (biến i) chạy 3 lần -> tạo 3 dòng.</li>
+                        <li>Vòng lặp trong (biến j) chạy 3 lần -> tạo 3 cột (in 3 dấu sao trên mỗi dòng).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 4: Toán tử tăng trước (++x) (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>y = 5</code></p>
+                    <p><strong>Giải thích:</strong></p>
+                    <ul>
+                        <li><code>++x > 10</code>: Tăng x lên 11 trước (Pre-increment).</li>
+                        <li><code>11 > 10</code> là Đúng (True).</li>
+                        <li>Toán tử ba ngôi trả về giá trị đầu tiên (5).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phần II -->
+            <h3 style="color: var(--success-color); margin-top: 2rem;">Phần II. Viết chương trình (8.0đ)</h3>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 5: Tính tổng số chẵn từ 0 đến n (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static int tinhTongChan(int n) {
+    int tong = 0;
+    for (int i = 0; i <= n; i++) {
+        if (i % 2 == 0) {
+            tong += i;
+        }
+    }
+    return tong;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 6: Nhập ngẫu nhiên & Tính tổng mảng (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>a) Nhập ngẫu nhiên:</strong></p>
+                    <pre><code>import java.util.Random;
+public static void nhapMangNgauNhien(int[] a, int n) {
+    Random random = new Random();
+    for (int i = 0; i < n; i++) {
+        a[i] = random.nextInt(101); // 0-100
+    }
+}</code></pre>
+                    <p><strong>c) Tính tổng mảng:</strong></p>
+                    <pre><code>public static int tinhTongMang(int[] a, int n) {
+    int tong = 0;
+    for (int i = 0; i < n; i++) {
+        tong += a[i];
+    }
+    return tong;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 7: Đếm số từ trong chuỗi (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static int demTu(String str) {
+    if (str == null || str.isEmpty()) return 0;
+    
+    // Cách đơn giản nhất:
+    String[] mangTu = str.split(" ");
+    return mangTu.length;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 8: Đảo ngược thứ tự Bit (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static int reverseBits(byte n) {
+    int ketQua = 0;
+    for (int i = 0; i < 8; i++) {
+        ketQua = ketQua << 1;     // Tạo chỗ trống
+        int bitCuoi = (n & 1);    // Lấy bit cuối của n
+        ketQua = ketQua | bitCuoi;// Gộp vào kết quả
+        n = (byte)(n >> 1);       // Bỏ bit cuối của n
+    }
+    return ketQua;
+}</code></pre>
+                </div>
+            </div>
+
+        </section>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1413 @@
+﻿HƯỚNG DẪN ÔN TẬP CHO BÀI KIỂM TRA CUỐI KỲ
+1. PHÂN TÍCH TRỌNG SỐ VÀ CẤU TRÚC (ĐIỀU QUAN TRỌNG NHẤT)
+Tất cả các đề đều có cấu trúc điểm rất rõ ràng:
+• Phần I: Logic và Đọc hiểu mã nguồn
+o Gồm 4 câu (Câu 1, 2, 3, 4).
+o Mỗi câu 0.5 điểm. Tổng: 2.0 điểm.
+o Điều này tương ứng với CLO1: Có khả năng phát hiện lỗi và sửa lỗi (4 câu, 2.0 điểm) trong file cấu trúc.
+• Phần II: Viết chương trình
+o Gồm 4 câu (Câu 5, 6, 7, 8).
+o Mỗi câu 2.0 điểm. Tổng: 8.0 điểm.
+o Điều này tương ứng với CLO2 (2 câu, 4.0 điểm) và CLO3 (2 câu, 4.0 điểm).
+Kết luận: 80% điểm số nằm ở Phần II (Viết chương trình). Bạn phải làm tốt phần này.
+
+2. CHỦ ĐỀ VÀ NỘI DUNG ÔN TẬP TRỌNG TÂM
+Dựa trên sự lặp lại của các câu hỏi trong cả 3 đề, đây là các chủ đề bạn phải nắm vững.
+Phần I: Logic và Đọc hiểu (2.0 điểm)
+Bạn cần hiểu rõ các khái niệm cốt lõi sau:
+1. Lỗi Biến chưa khởi tạo (Uninitialized Variables):
+o Nội dung: Các biến (như int n hoặc String s) được khai báo nhưng không được gán giá trị ban đầu thì không thể sử dụng (ví dụ: in ra). Đây là lỗi biên dịch.
+o Đề thi: Câu 1 (Đề 01) , Câu 1 (Đề 03) .
+2. Vòng lặp và Lệnh điều khiển (Loops & Control Flow):
+o Nội dung: Hiểu rõ vòng lặp for và sự khác biệt giữa break (thoát khỏi vòng lặp) và continue (bỏ qua lần lặp hiện tại và đi đến lần lặp tiếp theo).
+o Đề thi: Câu 2 (Đề 01) dùng break. Câu 2 (Đề 02) và Câu 2 (Đề 03) dùng continue.
+3. Truyền Tham trị (Pass-by-Value) trong Java:
+o Nội dung: Khi bạn truyền các kiểu dữ liệu nguyên thủy (như int a, int b) vào một hàm, Java sẽ tạo ra các bản sao của chúng. Mọi thay đổi bên trong hàm (swapNumbers) không ảnh hưởng đến các biến gốc trong main .
+o Đề thi: Câu 3 (Đề 01) và Câu 3 (Đề 03) hỏi y hệt nhau về vấn đề này.
+4. Toán tử (Operators):
+o Nội dung: Nắm chắc toán tử ba ngôi (? :), toán tử tăng/giảm (tiền tố ++x và hậu tố x++), và toán tử chia lấy dư (%).
+o Đề thi:
+• Đề 01, Câu 4: Dùng x++ (hậu tố).
+• Đề 02, Câu 4: Dùng ++x (tiền tố).
+• Đề 03, Câu 4: Dùng x % 2.
+Phần II: Viết Chương trình (8.0 điểm)
+Đây là phần quyết định điểm số. Các dạng bài rất rõ ràng.
+1. Hàm cơ bản (CLO2 - 2.0 điểm):
+o Nội dung: Viết các hàm đơn giản, nhận tham số và trả về kết quả.
+o Đề thi: Câu 5 (Đề 01) - Tìm max 3 số. Câu 5 (Đề 02) - Tìm min 3 số. Câu 5 (Đề 03) - Tính tổng các số chẵn từ 0 đến n.
+2. Mảng một chiều (CLO2 - 2.0 điểm):
+o Nội dung: Bạn luôn được yêu cầu viết các hàm:
+• Nhập mảng (từ bàn phím hoặc ngẫu nhiên).
+• Xuất mảng.
+• Một hàm xử lý chính: Tính tổng mảng , sắp xếp tăng dần , hoặc sắp xếp giảm dần.
+o Lưu ý cực kỳ quan trọng: Các đề yêu cầu sắp xếp đều ghi rõ “không sử dụng hàm sắp xếp có sẵn trong java”. Bạn bắt buộc phải ôn lại code của một thuật toán sắp xếp (như Bubble Sort, Selection Sort).
+3. Xử lý Chuỗi (CLO3 - 2.0 điểm):
+o Nội dung: Thao tác cơ bản trên chuỗi, thường là duyệt qua chuỗi bằng for và charAt(i).
+o Đề thi: Câu 7 (Đề 01) - Đếm ký tự ‘a’. Câu 7 (Đề 02) - Thay thế ký tự ‘a’ bằng ‘x’. Câu 7 (Đề 03) - Đếm số từ trong chuỗi (với giả định đơn giản).
+4. Thao tác Bit (Bitwise Operations) (CLO3 - 2.0 điểm):
+o Nội dung: Đây là câu hỏi khó nhất, mang tính phân loại cao. Bạn cần hiểu biểu diễn nhị phân của số (đặc biệt là kiểu byte 8-bit) và các toán tử bitwise (&, |, <<, >>).
+o Đề thi: Câu 8 (Đề 01) - Hoán đổi 4 bit cao và 4 bit thấp. Câu 8 (Đề 02) - Hoán đổi các bit chẵn và lẻ. Câu 8 (Đề 03) - Đảo ngược tất cả các bit của một byte.
+
+CHIẾN LƯỢC 90 PHÚT TỐI ƯU ĐIỂM SỐ
+Nguyên tắc Vàng: Ưu tiên tối đa hóa 8.0 điểm (80%) của Phần II (Viết chương trình).
+
+Giai đoạn 1: Khởi động & Đọc đề (5 phút)
+• Mục tiêu: Nắm tổng quan đề thi.
+• Hành động: Đọc lướt toàn bộ 8 câu hỏi.
+• Phân tích nhanh:
+o Câu 6 (Mảng) là sắp xếp hay tính tổng?
+o Câu 8 (Bit) là dạng quen thuộc hay lạ?
+o Việc này giúp não bạn “khởi động” và đưa ra quyết định thứ tự làm bài ở giai đoạn sau.
+
+Giai đoạn 2: Chinh phục 8.0 điểm (Ưu tiên 50 phút)
+Đây là giai đoạn quan trọng nhất, tập trung vào Phần II. Làm theo thứ tự ưu tiên từ dễ đến khó để “chắc chắn” điểm.
+1. Ưu tiên 1: Lấy 4.0 điểm An toàn (Câu 5 & 6)
+• Bắt đầu ngay với Câu 5 (Hàm cơ bản) và Câu 6 (Mảng).
+• Đây là 4.0 điểm quen thuộc và “an toàn” nhất.
+• Hãy viết cẩn thận, đặc biệt là code sắp xếp (nếu đề yêu cầu “không dùng hàm có sẵn”).
+2. Ưu tiên 2: Lấy 2.0 điểm Tiếp theo (Câu 7)
+• Chuyển sang Câu 7 (Xử lý Chuỗi).
+• Câu này thường dễ thở hơn Câu 8 và là 2.0 điểm dễ lấy.
+3. Ưu tiên 3: Lấy 2.0 điểm Phân loại (Câu 8)
+• Dành thời gian còn lại của giai đoạn này cho Câu 8 (Thao tác Bit).
+• Đây là câu khó nhất. Nếu thấy bế tắc, hãy viết ý tưởng hoặc code từng phần (vẫn có thể được điểm thành phần) thay vì bỏ trắng.
+
+Giai đoạn 3: Hoàn tất 2.0 điểm (Ưu tiên 20 phút)
+• Mục tiêu: Lấy trọn 2.0 điểm của Phần I (Logic).
+• Hành động: Quay lại giải quyết 4 câu logic (mỗi câu 0.5 điểm).
+• Lúc này bạn đã “an tâm” vì làm xong phần code, hãy bình tĩnh đọc kỹ để phân tích break / continue hoặc x++ / ++x.
+• Nếu gặp câu không chắc, đừng sa đà quá lâu (mỗi câu chỉ 0.5 điểm).
+
+Giai đoạn 4: Rà soát & Bảo vệ Điểm (15 phút cuối)
+• Mục tiêu: Không để mất điểm vì lỗi ngớ ngẩn.
+• Ưu tiên 1 (Quan trọng nhất): Đọc lại code Phần II.
+o Tìm lỗi cú pháp: thiếu dấu chấm phẩy (;), thiếu dấu ngoặc nhọn (}), sai tên biến.
+o Tìm lỗi logic: i < n hay i <= n, điều kiện trong if đã đúng chưa.
+• Ưu tiên 2: Kiểm tra lại 4 câu trả lời của Phần I. Đảm bảo bạn đã giải thích đúng và sửa lỗi (nếu có) chính xác.
+1. ÔN TẬP (PHẦN II - 8.0 ĐIỂM)
+ Dạng 1 (Câu 6): Thao tác Mảng (Chắc chắn 2.0 điểm)
+Bạn luôn được yêu cầu viết 3 hàm nhỏ:
+• a) Hàm nhập mảng: (0.5đ)
+• b) Hàm xuất mảng: (0.5đ)
+• c) Hàm xử lý chính: (1.0đ) Đây là phần quan trọng nhất.
+o Bắt buộc ôn: Sắp xếp mảng (Tăng dần/Giảm dần). Các đề yêu cầu rõ là “không sử dụng hàm sắp xếp có sẵn”. Bạn phải học thuộc code của 1 thuật toán (như Sắp xếp nổi bọt - Bubble Sort).
+o Dạng phụ: Tính tổng các phần tử trong mảng.
+Dạng 2 (Câu 5): Hàm cơ bản (Chắc chắn 2.0 điểm)
+Đây là câu cho điểm, chỉ cần viết 1 hàm duy nhất.
+• Ôn tập:
+o Tìm Max/Min trong 3 số.
+o Tính tổng (ví dụ: tổng các số chẵn từ 0 đến n).
+Dạng 3 (Câu 7): Xử lý Chuỗi (Chắc chắn 2.0 điểm)
+Thường là duyệt chuỗi bằng vòng for và charAt(i).
+• Ôn tập:
+o Đếm ký tự: Ví dụ đếm số lần ‘a’ xuất hiện.
+o Thay thế ký tự: Ví dụ thay thế ‘a’ thành ‘x’.
+o Đếm từ: (Giả sử các từ cách nhau 1 dấu cách).
+Dạng 4 (Câu 8): Thao tác Bit (Câu khó - 2.0 điểm)
+Đây là câu phân loại. Nếu thời gian gấp, hãy ưu tiên 3 dạng trên. Nếu muốn điểm 9-10, hãy ôn:
+• Hoán đổi 4 bit cao và 4 bit thấp (của byte).
+• Hoán đổi các bit chẵn và lẻ (của int).
+• Đảo ngược tất cả các bit (của byte).
+
+Hướng dẫn Dạng 1 (Câu 6): Thao tác Mảng
+Câu 6 luôn có cấu trúc 3 phần rõ rệt . Bạn nên viết 3 hàm riêng biệt, sau đó gọi chúng trong hàm main.
+a) Hàm Nhập Mảng (0.5 điểm)
+Mục tiêu là điền giá trị vào các phần tử của mảng. Các đề thi cho thấy 2 biến thể:
+1. Nhập từ bàn phím (Phổ biến): Bạn cần dùng Scanner.
+2. Nhập ngẫu nhiên (Đề 03): Bạn cần dùng Random.
+Mã nguồn tham khảo (Nhập từ bàn phím):
+import java.util.Scanner;
+/**
+ * Hàm nhập giá trị cho các phần tử mảng từ bàn phím.
+ * @param a Mảng cần nhập.
+ * @param n Số lượng phần tử của mảng (a.length).
+ */
+public static void nhapMang(int[] a, int n) {
+    // Khởi tạo đối tượng Scanner để đọc dữ liệu
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.println("Nhập các phần tử của mảng:");
+    for (int i = 0; i < n; i++) {
+        System.out.print("a[" + i + "] = ");
+        a[i] = scanner.nextInt(); // Đọc một số nguyên và gán vào mảng
+    }
+}
+Mã nguồn tham khảo (Nhập ngẫu nhiên):
+import java.util.Random;
+/**
+ * Hàm nhập giá trị ngẫu nhiên cho các phần tử mảng (ví dụ: từ 0 đến 100).
+ * @param a Mảng cần nhập.
+ * @param n Số lượng phần tử của mảng (a.length).
+ */
+public static void nhapMangNgauNhien(int[] a, int n) {
+    // Khởi tạo đối tượng Random
+    Random random = new Random();
+    
+    for (int i = 0; i < n; i++) {
+        // gán một số ngẫu nhiên trong khoảng 0 - 100 
+        a[i] = random.nextInt(101); 
+    }
+    System.out.println("Đã nhập mảng ngẫu nhiên.");
+}
+
+b) Hàm Xuất Mảng (0.5 điểm)
+Mục tiêu là in tất cả các phần tử của mảng ra màn hình.
+Mã nguồn tham khảo:
+/**
+ * Hàm xuất (in) các phần tử của mảng ra màn hình.
+ * @param a Mảng cần xuất.
+ * @param n Số lượng phần tử của mảng (a.length).
+ */
+public static void xuatMang(int[] a, int n) {
+    for (int i = 0; i < n; i++) {
+        // Dùng print (không phải println) để in trên cùng một hàng
+        // Thêm " " để các phần tử cách nhau
+        System.out.print(a[i] + " ");
+    }
+    // In một ký tự xuống dòng sau khi in xong mảng
+    System.out.println(); 
+}
+
+c) Hàm Xử lý chính (1.0 điểm)
+Đây là phần quan trọng nhất, quyết định 1.0 điểm. Bạn phải học thuộc thuật toán sắp xếp.
+Trọng tâm: Sắp xếp (Không dùng hàm có sẵn)
+Đề thi yêu cầu rõ: “không sử dụng hàm sắp xếp có sẵn trong java”. Bạn phải tự viết. Thuật toán dễ nhớ nhất là Sắp xếp nổi bọt (Bubble Sort).
+Logic của Sắp xếp nổi bọt: Nó dùng 2 vòng lặp lồng nhau:
+1. Vòng i chạy từ đầu đến cuối (trừ 1).
+2. Vòng j chạy từ i+1 đến cuối.
+3. So sánh a[i] và a[j]. Nếu chúng sai thứ tự (ví dụ: sắp tăng mà a[i] > a[j]) thì hoán đổi (swap) vị trí của chúng.
+Mã nguồn Sắp xếp TĂNG DẦN (Đề 02):
+/**
+ * Hàm sắp xếp mảng theo thứ tự TĂNG DẦN (dùng Bubble Sort).
+ * @param a Mảng cần sắp xếp.
+ * @param n Số lượng phần tử.
+ */
+public static void sapXepTangDan(int[] a, int n) {
+    // Vòng lặp ngoài (i)
+    for (int i = 0; i < n - 1; i++) {
+        // Vòng lặp trong (j)
+        for (int j = i + 1; j < n; j++) {
+            // Điều kiện sắp xếp TĂNG DẦN
+            if (a[i] > a[j]) {
+                // Hoán đổi vị trí (swap)
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+Mã nguồn Sắp xếp GIẢM DẦN (Đề 01):
+Mẹo: Nó giống hệt sắp xếp tăng dần, bạn chỉ cần đảo dấu so sánh từ > thành <.
+/**
+ * Hàm sắp xếp mảng theo thứ tự GIẢM DẦN (dùng Bubble Sort).
+ * @param a Mảng cần sắp xếp.
+ * @param n Số lượng phần tử.
+ */
+public static void sapXepGiamDan(int[] a, int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            // Chỉ thay đổi điều kiện này
+            if (a[i] < a[j]) { 
+                // Hoán đổi vị trí (swap)
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+
+Dạng phụ: Tính tổng mảng (Đề 03)
+Dạng này đơn giản hơn.
+/**
+ * Hàm tính tổng tất cả các phần tử trong mảng.
+ * @param a Mảng cần tính tổng.
+ * @param n Số lượng phần tử.
+ * @return Tổng các phần tử (kiểu int).
+ */
+public static int tinhTongMang(int[] a, int n) {
+    int tong = 0; // Khởi tạo tổng bằng 0
+    for (int i = 0; i < n; i++) {
+        tong = tong + a[i]; // Cộng dồn phần tử vào tổng
+    }
+    return tong; // Trả về kết quả
+}
+
+Ví dụ cách gọi trong hàm main
+Để ăn trọn 2.0 điểm, bạn phải viết hàm main để gọi các hàm trên.
+import java.util.Scanner;
+// (Import thêm Random nếu dùng nhập ngẫu nhiên)
+
+public class XuLyMang {
+
+    // (Dán 3 hàm: nhapMang, xuatMang, sapXepTangDan vào đây)
+    // ...
+    // ...
+    
+    public static void main(String[] args) {
+        // Khai báo biến
+        int n;
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.print("Nhập số lượng phần tử n = ");
+        n = scanner.nextInt();
+        
+        // 1. Khởi tạo mảng
+        int[] a = new int[n];
+        
+        // 2. Gọi hàm nhập mảng (0.5đ)
+        nhapMang(a, n); // (hoặc nhapMangNgauNhien(a, n))
+        
+        System.out.print("Mảng vừa nhập: ");
+        // 3. Gọi hàm xuất mảng (0.5đ)
+        xuatMang(a, n);
+        
+        // 4. Gọi hàm xử lý (1.0đ)
+        // Ví dụ gọi hàm sắp xếp của Đề 02
+        sapXepTangDan(a, n);
+        
+        System.out.print("Mảng sau khi sắp xếp tăng dần: ");
+        // 5. Gọi hàm xuất mảng lần nữa để xem kết quả
+        xuatMang(a, n);
+
+        // (Nếu là Đề 03, bạn sẽ gọi hàm tính tổng)
+        // int ketQuaTong = tinhTongMang(a, n);
+        // System.out.println("Tổng các phần tử: " + ketQuaTong);
+    }
+}
+Hướng dẫn Dạng 2 (Câu 5): Hàm cơ bản
+Đây là câu hỏi “cho điểm” vì bạn chỉ cần viết một hàm duy nhất theo yêu cầu. Các đề thi đã cho 3 dạng cụ thể:
+1. Tìm giá trị lớn nhất trong 3 số (Đề 01).
+2. Tìm giá trị nhỏ nhất trong 3 số (Đề 02).
+3. Tính tổng các số chẵn từ 0 đến n (Đề 03).
+Dưới đây là mã nguồn cho từng dạng.
+
+Dạng 2.1: Tìm Max / Min trong 3 số (Đề 01, 02)
+Bạn sẽ được cho 3 số nguyên a, b, c. Bạn cần trả về số lớn nhất (hoặc nhỏ nhất).
+Logic đơn giản nhất (dễ học thuộc):
+1. Giả sử max (hoặc min) là số đầu tiên (a).
+2. So sánh max với số thứ hai (b). Nếu b lớn hơn (hoặc nhỏ hơn), cập nhật max = b.
+3. So sánh max với số thứ ba (c). Nếu c lớn hơn (hoặc nhỏ hơn), cập nhật max = c.
+4. Trả về max.
+Mã nguồn: Tìm Giá trị LỚN NHẤT (Đề 01)
+/**
+ * Hàm tìm giá trị lớn nhất trong 3 số nguyên.
+ * @param a Số nguyên thứ nhất.
+ * @param b Số nguyên thứ hai.
+ * @param c Số nguyên thứ ba.
+ * @return Giá trị lớn nhất trong 3 số.
+ */
+public static int timMax(int a, int b, int c) {
+    // 1. Giả sử max là a
+    int max = a;
+    
+    // 2. So sánh max với b
+    if (b > max) {
+        max = b; // Cập nhật max nếu b lớn hơn
+    }
+    
+    // 3. So sánh max với c
+    if (c > max) {
+        max = c; // Cập nhật max nếu c lớn hơn
+    }
+    
+    // 4. Trả về kết quả
+    return max;
+}
+Mã nguồn: Tìm Giá trị NHỎ NHẤT (Đề 02)
+Mẹo: Code y hệt như timMax, bạn chỉ cần đổi tên biến max thành min và đổi dấu > thành <.
+/**
+ * Hàm tìm giá trị nhỏ nhất trong 3 số nguyên.
+ * @param a Số nguyên thứ nhất.
+ * @param b Số nguyên thứ hai.
+ * @param c Số nguyên thứ ba.
+ * @return Giá trị nhỏ nhất trong 3 số.
+ */
+public static int timMin(int a, int b, int c) {
+    // 1. Giả sử min là a
+    int min = a;
+    
+    // 2. So sánh min với b (chỉ đổi dấu > thành <)
+    if (b < min) {
+        min = b; // Cập nhật min nếu b nhỏ hơn
+    }
+    
+    // 3. So sánh min với c (chỉ đổi dấu > thành <)
+    if (c < min) {
+        min = c; // Cập nhật min nếu c nhỏ hơn
+    }
+    
+    // 4. Trả về kết quả
+    return min;
+}
+
+Dạng 2.2: Tính toán với n (Đề 03)
+Bạn sẽ được cho 1 số nguyên n. Bạn cần dùng vòng lặp để tính toán và trả về kết quả.
+Yêu cầu Đề 03: Tính tổng các số chẵn từ 0 tới n.
+Logic:
+1. Tạo một biến tong và gán bằng 0.
+2. Dùng vòng lặp for cho i chạy từ 0 và nhỏ hơn hoặc bằng n (i <= n).
+3. Trong vòng lặp, kiểm tra xem i có phải số chẵn không (dùng phép chia lấy dư: i % 2 == 0).
+4. Nếu i là chẵn, cộng i vào tong.
+5. Sau khi vòng lặp kết thúc, trả về tong.
+Mã nguồn: Tính tổng các số chẵn từ 0 đến n (Đề 03)
+/**
+ * Hàm tính tổng tất cả các số chẵn từ 0 tới n.
+ * @param n Số nguyên cho trước.
+ * @return Tổng các số chẵn (ví dụ n=10, trả về 30).
+ */
+public static int tinhTongChan(int n) {
+    // 1. Khởi tạo tổng bằng 0
+    int tong = 0;
+    
+    // 2. Cho i chạy từ 0 đến n (bao gồm cả n)
+    for (int i = 0; i <= n; i++) {
+        
+        // 3. Kiểm tra i có phải số chẵn không
+        if (i % 2 == 0) {
+            // 4. Nếu chẵn, cộng vào tổng
+            tong = tong + i; // hoặc tong += i;
+        }
+    }
+    
+    // 5. Trả về kết quả
+    return tong;
+}
+
+Cách gọi các hàm này trong main (Để kiểm tra)
+Bạn chỉ cần nộp phần thân hàm ở trên. Nhưng nếu muốn tự kiểm tra, bạn có thể gọi chúng từ main như sau:
+import java.util.Scanner;
+
+public class GiaiDe5 {
+
+    // (Dán 3 hàm: timMax, timMin, tinhTongChan vào đây)
+    // ...
+    // ...
+    
+    public static void main(String[] args) {
+        // Ví dụ gọi hàm timMax (Đề 01)
+        int ketQuaMax = timMax(10, 5, 20);
+        System.out.println("Max của 10, 5, 20 là: " + ketQuaMax); // In ra 20
+        
+        // Ví dụ gọi hàm timMin (Đề 02)
+        int ketQuaMin = timMin(10, 5, 20);
+        System.out.println("Min của 10, 5, 20 là: " + ketQuaMin); // In ra 5
+        
+        // Ví dụ gọi hàm tinhTongChan (Đề 03)
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Nhập n = ");
+        int n = sc.nextInt(); // Ví dụ nhập 10
+        int ketQuaTong = tinhTongChan(n);
+        System.out.println("Tổng các số chẵn từ 0 đến " + n + " là: " + ketQuaTong); // In ra 30
+    }
+}
+Hướng dẫn Dạng 3 (Câu 7): Xử lý Chuỗi 
+Trong cả 3 đề, câu 7 đều kiểm tra kỹ năng xử lý chuỗi cơ bản. Bạn chỉ cần nắm vững một kỹ thuật cốt lõi (Chắc chắn 2.0 điểm):
+Kỹ thuật cốt lõi: Duyệt chuỗi Bạn sẽ dùng một vòng lặp for để đi qua từng ký tự trong chuỗi.
+• str.length(): Dùng để lấy độ dài của chuỗi, xác định vòng lặp chạy bao nhiêu lần.
+• str.charAt(i): Dùng để lấy ký tự tại vị trí thứ i (chỉ số i chạy từ 0 đến length() - 1).
+Dưới đây là cách giải cho 3 dạng bài đã xuất hiện trong 3 đề thi.
+
+Dạng 3.1: Đếm số lần xuất hiện ký tự (Đề 01)
+Yêu cầu: Viết hàm đếm số lần xuất hiện ký tự ‘a’ trong chuỗi cho trước.
+Logic:
+1. Tạo một biến dem (đếm) và gán bằng 0.
+2. Dùng vòng lặp for cho i chạy từ 0 đến str.length() - 1.
+3. Bên trong vòng lặp, lấy ký tự tại vị trí i ra: char kyTu = str.charAt(i);.
+4. So sánh xem kyTu có bằng 'a' hay không (if (kyTu == 'a')).
+5. Nếu bằng, tăng biến dem lên 1.
+6. Sau khi vòng lặp kết thúc, return dem;.
+Mã nguồn: Đếm ký tự ‘a’
+/**
+ * Hàm đếm số lần xuất hiện của ký tự 'a' trong chuỗi.
+ * @param str Chuỗi đầu vào.
+ * @return Số lượng ký tự 'a' tìm được.
+ */
+public static int demKyTuA(String str) {
+    // 1. Khởi tạo biến đếm
+    int dem = 0;
+    
+    // 2. Lặp qua từng ký tự của chuỗi
+    for (int i = 0; i < str.length(); i++) {
+        
+        // 3. Lấy ký tự tại vị trí i
+        char kyTu = str.charAt(i);
+        
+        // 4. So sánh với ký tự 'a'
+        if (kyTu == 'a') {
+            // 5. Nếu đúng, tăng biến đếm
+            dem++;
+        }
+    }
+    
+    // 6. Trả về kết quả
+    return dem;
+}
+
+Dạng 3.2: Thay thế ký tự (Đề 02)
+Yêu cầu: Viết hàm thay thế ký tự ‘a’ xuất hiện trong chuỗi cho trước thành ký tự ‘x’.
+Lưu ý quan trọng: String trong Java là “bất biến” (immutable), nghĩa là bạn không thể sửa đổi chuỗi gốc. Thay vào đó, bạn phải tạo ra một chuỗi mới dựa trên chuỗi cũ.
+Logic:
+1. Tạo một chuỗi rỗng ketQua = ""; để lưu kết quả.
+2. Dùng vòng lặp for cho i chạy từ 0 đến str.length() - 1.
+3. Lấy ký tự kyTu = str.charAt(i);.
+4. Kiểm tra xem kyTu có bằng 'a' không.
+5. Nếu kyTu == 'a', thì cộng ký tự 'x' vào chuỗi ketQua (ketQua = ketQua + 'x';).
+6. Nếu kyTu != 'a', thì cộng chính kyTu đó vào chuỗi ketQua (ketQua = ketQua + kyTu;).
+7. Sau khi vòng lặp kết thúc, return ketQua;.
+Mã nguồn: Thay thế ‘a’ bằng ‘x’
+/**
+ * Hàm thay thế tất cả ký tự 'a' trong chuỗi bằng ký tự 'x'.
+ * @param str Chuỗi đầu vào.
+ * @return Một chuỗi mới đã được thay thế.
+ */
+public static String thayTheKyTu(String str) {
+    // 1. Tạo chuỗi kết quả rỗng
+    String ketQua = "";
+    
+    // 2. Lặp qua từng ký tự
+    for (int i = 0; i < str.length(); i++) {
+        // 3. Lấy ký tự
+        char kyTu = str.charAt(i);
+        
+        // 4. Kiểm tra
+        if (kyTu == 'a') {
+            // 5. Nếu là 'a', cộng 'x' vào chuỗi mới
+            ketQua = ketQua + 'x';
+        } else {
+            // 6. Nếu là ký tự khác, cộng chính ký tự đó
+            ketQua = ketQua + kyTu;
+        }
+    }
+    
+    // 7. Trả về chuỗi mới
+    return ketQua;
+}
+(Mẹo nâng cao: Trong thực tế, dùng StringBuilder sẽ hiệu quả hơn việc cộng chuỗi trong vòng lặp. Tuy nhiên, cách trên dễ hiểu và dễ thuộc hơn cho bài thi).
+
+Dạng 3.3: Đếm số từ trong chuỗi (Đề 03)
+Yêu cầu: Viết hàm đếm số từ xuất hiện trong chuỗi, giả sử giữa các từ chỉ cách nhau 1 khoảng trắng, đầu và cuối chuỗi không có khoảng trống thừa.
+Ví dụ: “Hello world” có 2 từ. “Chao sinh vien IT” có 4 từ.
+Logic (Cách 1 - Dựa vào giả thiết): Nếu đề bài cho giả thiết “các từ chỉ cách nhau 1 khoảng trắng”, “không có khoảng trắng thừa ở đầu/cuối”, thì ta có một quy luật:
+• Chuỗi “Hello world” (2 từ) có 1 khoảng trắng.
+• Chuỗi “Chao sinh vien IT” (4 từ) có 3 khoảng trắng.
+=> Số từ = (Số khoảng trắng) + 1. (Lưu ý: Cách này chỉ đúng với giả thiết của Đề 03. Nếu chuỗi là rỗng thì nó không đúng, nhưng đi thi có thể bỏ qua trường hợp này).
+1. Tạo biến demKhoangTrang = 0;.
+2. Lặp qua chuỗi, dùng charAt(i).
+3. Nếu str.charAt(i) == ' ', thì demKhoangTrang++.
+4. Sau vòng lặp, return demKhoangTrang + 1;.
+Logic (Cách 2 - Dùng split - An toàn hơn): Cách dễ nhất và đúng trong nhiều trường hợp hơn là dùng hàm có sẵn split() để cắt chuỗi dựa trên khoảng trắng.
+1. Sử dụng str.split(" ");. Hàm này sẽ cắt chuỗi str tại mỗi ” ” và trả về một mảng các chuỗi con (các từ).
+2. Số lượng từ chính là độ dài của mảng này.
+Mã nguồn: Đếm từ (Cách 1: Đếm khoảng trắng - Bám sát Đề 03)
+/**
+ * Hàm đếm số từ trong chuỗi (dựa trên giả thiết của Đề 03).
+ * @param str Chuỗi đầu vào (vd: "Hello world").
+ * @return Số lượng từ (vd: 2).
+ */
+public static int demTu(String str) {
+    int demKhoangTrang = 0;
+    
+    // Lặp để đếm số khoảng trắng
+    for (int i = 0; i < str.length(); i++) {
+        if (str.charAt(i) == ' ') {
+            demKhoangTrang++;
+        }
+    }
+    
+    // Số từ = số khoảng trắng + 1 (theo giả thiết đề bài)
+    // Cần kiểm tra xem chuỗi có rỗng không, nếu rỗng thì 0 từ
+    if (str.isEmpty()) {
+        return 0;
+    }
+    
+    return demKhoangTrang + 1;
+}
+Mã nguồn: Đếm từ (Cách 2: Dùng split() - Nên dùng nếu không bị cấm)
+/**
+ * Hàm đếm số từ trong chuỗi (dùng split).
+ * @param str Chuỗi đầu vào.
+ * @return Số lượng từ.
+ */
+public static int demTu_cach2(String str) {
+    // Cắt chuỗi tại mỗi vị trí có " "
+    // "Hello world" -> mảng ["Hello", "world"]
+    // "Chao sinh vien IT" -> mảng ["Chao", "sinh", "vien", "IT"]
+    String[] mangTu = str.split(" ");
+    
+    // Độ dài của mảng chính là số lượng từ
+    return mangTu.length;
+}
+
+Cách gọi các hàm này trong main (Để kiểm tra)
+public class GiaiDe7 {
+
+    // (Dán 3 hàm: demKyTuA, thayTheKyTu, demTu vào đây)
+    // ...
+    // ...
+
+    public static void main(String[] args) {
+        String s1 = "java la ngon ngu lap trinh";
+        
+        // Gọi hàm Dạng 3.1 (Đề 01)
+        int soKyTuA = demKyTuA(s1);
+        System.out.println("Chuỗi '" + s1 + "' có " + soKyTuA + " ký tự 'a'.");
+        
+        // Gọi hàm Dạng 3.2 (Đề 02)
+        String s2 = thayTheKyTu(s1);
+        System.out.println("Chuỗi sau khi thay thế: " + s2);
+
+        // Gọi hàm Dạng 3.3 (Đề 03)
+        String s3 = "Chao sinh vien IT";
+        int soTu = demTu(s3);
+        System.out.println("Chuỗi '" + s3 + "' có " + soTu + " từ.");
+    }
+}
+Hướng dẫn Dạng 4 (Câu 8): Thao tác Bit
+Đây là câu hỏi 2.0 điểm khó nhất, mang tính phân loại cao, dùng để lấy điểm 9-10.
+Để làm được 3 dạng bài này, bạn bắt buộc phải hiểu 4 toán tử bit và khái niệm “Mặt nạ Bit”.
+A. Ôn tập về Toán tử Bit
+1. Mặt nạ Bit (Bitmask): Là một số (thường viết ở dạng Hexa - 0x...) dùng để “che” hoặc “lọc” các bit mà chúng ta không quan tâm, chỉ giữ lại các bit ta cần.
+o 0x là ký hiệu cho số Hexa (hệ 16).
+o 0xF (Hexa) = 15 (Thập phân) = 1111 (Nhị phân)
+o 0xA (Hexa) = 10 (Thập phân) = 1010 (Nhị phân)
+o 0x5 (Hexa) = 5 (Thập phân) = 0101 (Nhị phân)
+2. Các toán tử chính:
+o & (AND): Dùng để lọc/chiết xuất bit. (bit & 1 = bit), (bit & 0 = 0).
+o | (OR): Dùng để gộp/kết hợp các bit. (bit | 0 = bit), (bit | 1 = 1).
+o << (Dịch trái): Dịch các bit sang trái (nhân với 2). 0110 << 1 = 1100.
+o >> (Dịch phải): Dịch các bit sang phải (chia cho 2). 0110 >> 1 = 0011.
+
+Dạng 4.1 (Đề 01): Hoán đổi 4 bit cao và 4 bit thấp (của byte)
+Yêu cầu: Cho byte n = 22 (nhị phân 0001 0110), sau khi hoán đổi 4 bit cao (0001) và 4 bit thấp (0110), ta được 0110 0001 (bằng 97).
+Logic (Gồm 3 bước):
+1. Tách 4 bit cao: Dùng mặt nạ 0xF0 (nhị phân 1111 0000).
+o n & 0xF0 => (0001 0110) & (1111 0000) = 0001 0000
+2. Tách 4 bit thấp: Dùng mặt nạ 0x0F (nhị phân 0000 1111).
+o n & 0x0F => (0001 0110) & (0000 1111) = 0000 0110
+3. Dịch chuyển và Gộp:
+o Dịch 4 bit cao vừa tách (0001 0000) sang phải 4 bit để nó thành bit thấp: (n & 0xF0) >> 4 => 0000 0001.
+o Dịch 4 bit thấp vừa tách (0000 0110) sang trái 4 bit để nó thành bit cao: (n & 0x0F) << 4 => 0110 0000.
+o Dùng toán tử | (OR) để gộp 2 kết quả: (0000 0001) | (0110 0000) = 0110 0001 (số 97).
+Mã nguồn: Hoán đổi 4 bit (byte)
+/**
+ * Hàm hoán đổi 4 bit cao và 4 bit thấp của một số n kiểu byte.
+ * @param n Số kiểu byte (nhưng Java sẽ tự động xử lý như int khi thao tác bit).
+ * @return Giá trị int sau khi đã hoán đổi.
+ */
+public static int swapHighLow4Bits(int n) {
+    // 1. Tách 4 bit cao và dịch phải 4
+    // 0xF0 = 11110000
+    int high4 = (n & 0xF0) >> 4;
+    
+    // 2. Tách 4 bit thấp và dịch trái 4
+    // 0x0F = 00001111
+    int low4 = (n & 0x0F) << 4;
+    
+    // 3. Gộp chúng lại bằng phép OR
+    return high4 | low4;
+}
+
+Dạng 4.2 (Đề 02): Hoán đổi các bit chẵn và lẻ (của int)
+Yêu cầu: Cho int n = 10 (nhị phân ...1010), hoán đổi bit 0 với 1, 2 với 3,… ta được ...0101 (bằng 5). Nguyên mẫu hàm là public static int swapOddEvenBits(int n).
+Logic (Tương tự Dạng 4.1 nhưng mặt nạ phức tạp hơn):
+1. Tách tất cả bit LẺ (vị trí 1, 3, 5,…): Dùng mặt nạ 0xAAAAAAAA.
+o 0xAAAAAAAA (Hexa) = 1010 1010 ... 1010 (Nhị phân 32-bit).
+o int oddBits = n & 0xAAAAAAAA;
+2. Tách tất cả bit CHẴN (vị trí 0, 2, 4,…): Dùng mặt nạ 0x55555555.
+o 0x55555555 (Hexa) = 0101 0101 ... 0101 (Nhị phân 32-bit).
+o int evenBits = n & 0x55555555;
+3. Dịch chuyển và Gộp:
+o Dịch các bit LẺ (oddBits) sang phải 1 bit (để chúng sang vị trí chẵn).
+o Dịch các bit CHẴN (evenBits) sang trái 1 bit (để chúng sang vị trí lẻ).
+o Dùng toán tử | (OR) để gộp 2 kết quả.
+Mã nguồn: Hoán đổi bit chẵn/lẻ (int)
+/**
+ * Hàm hoán đổi các bit chẵn và lẻ của một số nguyên 32-bit.
+ * (hoán đổi bit 0 và 1, bit 2 và 3, ...)
+ * @param n Số nguyên (int) đầu vào.
+ * @return Số nguyên sau khi đã hoán đổi.
+ */
+public static int swapOddEvenBits(int n) {
+    // 1. Tách tất cả bit LẺ (vị trí 1, 3, ...)
+    // Mặt nạ 0xAAAAAAAA = 10101010 10101010 10101010 10101010
+    int oddBits = n & 0xAAAAAAAA;
+    
+    // 2. Tách tất cả bit CHẴN (vị trí 0, 2, ...)
+    // Mặt nạ 0x55555555 = 01010101 01010101 01010101 01010101
+    int evenBits = n & 0x55555555;
+    
+    // 3. Dịch bit LẺ sang phải 1, Dịch bit CHẴN sang trái 1, rồi gộp lại
+    return (oddBits >> 1) | (evenBits << 1);
+}
+
+Dạng 4.3 (Đề 03): Đảo ngược thứ tự các bit (của byte)
+Yêu cầu: Viết chương trình đảo ngược các bit của một số n kiểu byte. Ví dụ n = 42 (nhị phân 0010 1010) sau khi đảo ngược thứ tự sẽ thành 0101 0100 (bằng 84).
+Lưu ý: Đây không phải là toán tử ~ (NOT). Đây là đảo ngược thứ tự (bit 0 thành bit 7, bit 1 thành bit 6,…).
+Logic (Dùng vòng lặp - An toàn và dễ hiểu khi đi thi): Ta sẽ lặp 8 lần (vì byte có 8 bit), làm 2 việc song song:
+• Lấy từng bit của n (từ phải sang trái) bằng cách (n & 1) rồi n >> 1.
+• Xây dựng số ketQua mới (từ trái sang phải) bằng cách ketQua << 1 rồi ketQua | (bit_vua_lay).
+Mô phỏng với n = 42 (00101010) (chỉ mô phỏng 4 bit cuối cho ngắn): Ban đầu: n = 42 (...1010), ketQua = 0
+1. Lần 1:
+o bit_cuoi_cua_n = n & 1 = 0.
+o ketQua = ketQua << 1 = 0 << 1 = 0.
+o ketQua = ketQua | bit_cuoi_cua_n = 0 | 0 = 0.
+o n = n >> 1 (n=21).
+2. Lần 2:
+o bit_cuoi_cua_n = n & 1 = 1.
+o ketQua = ketQua << 1 = 0 << 1 = 0.
+o ketQua = ketQua | bit_cuoi_cua_n = 0 | 1 = 1.
+o n = n >> 1 (n=10).
+3. Lần 3:
+o bit_cuoi_cua_n = n & 1 = 0.
+o ketQua = ketQua << 1 = 1 << 1 = 10 (nhị phân, là số 2).
+o ketQua = ketQua | bit_cuoi_cua_n = 10 | 0 = 10 (số 2).
+o n = n >> 1 (n=5).
+4. Lần 4:
+o bit_cuoi_cua_n = n & 1 = 1.
+o ketQua = ketQua << 1 = 10 << 1 = 100 (số 4).
+o ketQua = ketQua | bit_cuoi_cua_n = 100 | 1 = 101 (số 5).
+o n = n >> 1 (n=2).
+… làm đủ 8 lần, bit cuối 0 của n sẽ thành bit đầu của ketQua.
+Mã nguồn: Đảo ngược thứ tự bit (byte)
+/**
+ * Hàm đảo ngược thứ tự các bit của một số n kiểu byte.
+ * (ví dụ: bit 0 -> bit 7, bit 1 -> bit 6,...)
+ * @param n Số kiểu byte (chỉ xét 8 bit).
+ * @return Giá trị int sau khi đã đảo ngược 8 bit.
+ */
+public static int reverseBits(byte n) {
+    int ketQua = 0;
+    
+    // Vì n là byte, ta lặp 8 lần
+    for (int i = 0; i < 8; i++) {
+        // 1. Tạo chỗ trống ở bên phải cho bit mới
+        ketQua = ketQua << 1; 
+        
+        // 2. Lấy bit cuối cùng của n
+        int bitCuoiCuaN = (n & 1);
+        
+        // 3. Gộp bit cuối đó vào ketQua
+        ketQua = ketQua | bitCuoiCuaN;
+        
+        // 4. Bỏ bit cuối của n đi để chuẩn bị cho lần lặp sau
+        n = (byte) (n >> 1); // ép kiểu byte để dịch số học đúng (hoặc dùng int n >> 1)
+    }
+    
+    return ketQua;
+}
+
+Cách gọi các hàm này trong main (Để kiểm tra)
+public class GiaiDe8 {
+
+    // (Dán 3 hàm: swapHighLow4Bits, swapOddEvenBits, reverseBits vào đây)
+    // ...
+    // ...
+
+    public static void main(String[] args) {
+        // Dạng 4.1 (Đề 01)
+        byte n1 = 22; // 0001 0110
+        System.out.println("n = 22 (00010110)");
+        System.out.println("Hoán đổi 4-4: " + swapHighLow4Bits(n1)); // 97 (01100001)
+
+        System.out.println("---");
+
+        // Dạng 4.2 (Đề 02)
+        int n2 = 10; // ...1010
+        System.out.println("n = 10 (...1010)");
+        System.out.println("Hoán đổi chẵn-lẻ: " + swapOddEvenBits(n2)); // 5 (...0101)
+
+        System.out.println("---");
+
+        // Dạng 4.3 (Đề 03)
+        byte n3 = 42; // 0010 1010
+        System.out.println("n = 42 (00101010)");
+        System.out.println("Đảo ngược bit: " + reverseBits(n3)); // 84 (01010100)
+    }
+}
+Phân tích chi tiết cho 4 dạng câu hỏi “gỡ điểm” ở Phần I, giúp bạn nhận diện, giải thích, và sửa lỗi (nếu có) một cách chính xác.
+
+1. Lỗi “Biến chưa khởi tạo” (Câu 1, Đề 01 & 03)
+Đây là dạng câu hỏi kiểm tra xem bạn có hiểu quy tắc an toàn của Java về biến cục bộ (local variables) hay không.
+Phân tích:
+• Câu 1 (Đề 01): int n; System.out.print(n);
+• Câu 1 (Đề 03): String s; System.out.print(s);
+Cả hai đều giống nhau về bản chất. Trong Java, một biến cục bộ (biến được khai báo bên trong một hàm, như hàm main) phải được gán một giá trị (khởi tạo) trước khi bạn có thể sử dụng (đọc) nó.
+• Lỗi ở đâu? Dòng int n; hoặc String s; chỉ khai báo biến, nghĩa là nó “đặt tên” cho một ô nhớ. Nhưng ô nhớ đó chưa có giá trị gì cả (nó chứa rác).
+• Dòng System.out.print(n); hoặc System.out.print(s); cố gắng đọc giá trị từ ô nhớ đó.
+• Trình biên dịch Java (javac) sẽ phát hiện ra điều này và báo lỗi lỗi biên dịch (compile-time error) với thông báo như: “variable n might not have been initialized”.
+Trả lời mẫu:
+• Có lỗi không? Có, đoạn mã này gây ra lỗi biên dịch. * Giải thích: Biến cục bộ n (hoặc s) đã được khai báo nhưng chưa được khởi tạo (chưa được gán giá trị ban đầu) trước khi được sử dụng trong lệnh System.out.print.
+• Sửa lỗi: Cần gán cho biến một giá trị mặc định.
+o Cách 1 (Sửa int): int n = 0;
+o Cách 2 (Sửa String): String s = ""; (gán chuỗi rỗng) hoặc String s = null; (gán giá trị null).
+
+2. break vs. continue (Câu 2, Đề 01 & 03)
+Đây là dạng câu hỏi kiểm tra khả năng đọc hiểu luồng điều khiển (control flow) bên trong vòng lặp.
+Phân tích break (Đề 01)
+• Đoạn code: for(int i=0; i < n; i++) { if(i > 4) { break; } System.out.print(arr[i] + " "); }
+• Logic:
+1. Vòng lặp for chạy với i từ 0.
+2. if(i > 4): Điều kiện này được kiểm tra ở đầu mỗi lần lặp (trước khi in).
+3. break;: Lệnh này có nghĩa là “Thoát khỏi vòng lặp for ngay lập tức”.
+• Chạy từng bước (với arr là {10, 20, 30, …}):
+o i = 0: (0 > 4) là Sai. In arr[0] (10).
+o i = 1: (1 > 4) là Sai. In arr[1] (20).
+o i = 2: (2 > 4) là Sai. In arr[2] (30).
+o i = 3: (3 > 4) là Sai. In arr[3] (40).
+o i = 4: (4 > 4) là Sai. In arr[4] (50).
+o i = 5: (5 > 4) là Đúng. Lệnh break; được thực thi. Vòng lặp for kết thúc ngay tại đây. Lệnh print không được chạy.
+• Kết quả in ra: 10 20 30 40 50
+Phân tích continue (Đề 03)
+• Đoạn code: String str = "Chao sinh vien IT"; for(int i=0; i < str.length(); i++) { if(i > 13) { continue; } System.out.print(str.charAt(i)); }
+• Logic:
+1. Vòng lặp for chạy với i từ 0. str.length() là 17.
+2. if(i > 13): Điều kiện này được kiểm tra ở đầu mỗi lần lặp.
+3. continue;: Lệnh này có nghĩa là “Bỏ qua phần còn lại của lần lặp này. Nhảy đến bước i++ và bắt đầu lần lặp tiếp theo”.
+• Chạy từng bước:
+o i = 0 đến i = 13: (i > 13) là Sai. Lệnh continue bị bỏ qua. Lệnh print(str.charAt(i)) được thực thi.
+o In ra: Chao sinh vien (ký tự ở vị trí 13 là ‘n’).
+o i = 14: (14 > 13) là Đúng. Lệnh continue; được thực thi. Lệnh print bên dưới bị bỏ qua. Vòng lặp nhảy đến i++.
+o i = 15: (15 > 13) là Đúng. Lệnh continue; được thực thi. Lệnh print bị bỏ qua. Vòng lặp nhảy đến i++.
+o i = 16: (16 > 13) là Đúng. Lệnh continue; được thực thi. Lệnh print bị bỏ qua. Vòng lặp nhảy đến i++.
+o i = 17: (17 < 17) là Sai. Vòng lặp for kết thúc.
+• Kết quả in ra: Chao sinh vien
+
+3. Toán tử ++x (Tiền tố) vs. x++ (Hậu tố) (Câu 4, Đề 01 & 02)
+Đây là dạng câu hỏi kiểm tra sự khác biệt tinh tế của toán tử tăng.
+Phân tích Hậu tố (x++) (Đề 01)
+• Đoạn code: int x = 10; int y = (x++ > 10) ? 5 : 10;
+• Logic (x++ - Hậu tố): “Dùng trước, tăng sau”.
+• Chạy từng bước:
+1. Biểu thức (x++ > 10) được đánh giá.
+2. Dùng trước: Java lấy giá trị hiện tại của x (là 10) để so sánh. Biểu thức trở thành (10 > 10).
+3. 10 > 10 là Sai (False).
+4. Toán tử ba ngôi (? :) trả về giá trị vế sau dấu : (là 10).
+5. y được gán giá trị 10.
+6. Tăng sau: Sau khi biểu thức đã dùng xong giá trị cũ, x mới được tăng lên 1. x bây giờ trở thành 11.
+• Kết quả: y = 10 (và x = 11 sau đó, nhưng đề chỉ hỏi y).
+Phân tích Tiền tố (++x) (Đề 02)
+• Đoạn code: int x = 10; int y = (++x > 10) ? 5 : 10;
+• Logic (++x - Tiền tố): “Tăng trước, dùng sau”.
+• Chạy từng bước:
+1. Biểu thức (++x > 10) được đánh giá.
+2. Tăng trước: x được tăng lên 1 ngay lập tức. x trở thành 11.
+3. Dùng sau: Java lấy giá trị mới của x (là 11) để so sánh. Biểu thức trở thành (11 > 10).
+4. 11 > 10 là Đúng (True).
+5. Toán tử ba ngôi (? :) trả về giá trị vế trước dấu : (là 5).
+6. y được gán giá trị 5.
+• Kết quả: y = 5 (và x = 11).
+
+4. Java “Truyền Tham Trị” (Câu 3, Đề 01 & 03)
+Đây là một trong những khái niệm nền tảng quan trọng nhất của Java.
+Phân tích:
+• Đoạn code:
+  public static void main(String[] args) {
+    int a = 5, b = 10;
+    swapNumbers(a, b); 
+    System.out.println("a=" + a + ", b=" + b);  
+}
+public static void swapNumbers(int x, int y) {
+    int temp = x;
+    x = y;
+    y = temp;
+} 
+Giải thích:
+• Hỏi: Giá trị a và b sau khi gọi hàm swapNumbers có đổi không?
+• Trả lời: KHÔNG ĐỔI.
+• Giải thích chi tiết:
+1. Trong hàm main, 2 biến a = 5 và b = 10 được tạo ra.
+2. Khi gọi swapNumbers(a, b), Java không đưa 2 biến a và b vào hàm.
+3. Thay vào đó, Java sử dụng cơ chế Truyền Tham Trị (Pass-by-Value). Nghĩa là nó sao chép giá trị của a (là 5) và giá trị của b (là 10)
+4. Nó tạo ra 2 biến mới, cục bộ bên trong hàm swapNumbers là x và y.
+5. int x được gán giá trị sao chép là 5.
+6. int y được gán giá trị sao chép là 10. 7. Bên trong hàm swapNumbers, 3 dòng code hoán đổi x và y thành công . x trở thành 10 và y trở thành 5.
+7. Khi hàm swapNumbers kết thúc, 2 biến x, y (và temp) bị hủy bỏ. Mọi thay đổi trên chúng đều biến mất.
+8. Quay trở lại hàm main, 2 biến a và b gốc hoàn toàn không bị ảnh hưởng. Chúng vẫn giữ giá trị ban đầu.
+• Kết quả in ra: a=5, b=10
+2. Ôn tập “Gỡ điểm” (Phần I - 2.0 điểm)
+Phần này có 4 câu (mỗi câu 0.5đ). Bạn chỉ cần “nhận diện” đúng 4 dạng lỗi hoặc logic sau:
+1. Lỗi “Biến chưa khởi tạo”:
+o Hỏi: Code int n; System.out.print(n); có lỗi không?
+o Trả lời: Có lỗi. Biến n (biến local) phải được gán giá trị (ví dụ int n = 0;) trước khi sử dụng.
+o Tương tự với String s;.
+2. break vs. continue trong vòng lặp:
+o break (Đề 01): Gặp break là thoát khỏi vòng lặp ngay lập tức.
+o continue (Đề 02, 03): Gặp continue là bỏ qua phần còn lại của lần lặp đó và chuyển sang lần lặp tiếp theo (i++).
+3. Toán tử ++x (tiền tố) vs. x++ (hậu tố):
+o y = (x++ > 10) ? 5 : 10; (Đề 01): Dùng x (là 10) so sánh trước, sau đó x mới tăng lên 11. (10 > 10 là Sai, y = 10).
+o y = (++x > 10) ? 5 : 10; (Đề 02): x tăng lên 11 trước, sau đó dùng x (là 11) so sánh. (11 > 10 là Đúng, y = 5).
+4. Java “Truyền Tham Trị”:
+o Hỏi: Gọi hàm swapNumbers(a, b) thì giá trị a, b trong main có đổi không?
+o Trả lời: Không đổi. Vì Java truyền tham trị, hàm swapNumbers chỉ thay đổi 2 bản sao x, y bên trong hàm, không ảnh hưởng đến a, b gốc.
+
+4. BÀI TẬP LUYỆN TẬP
+Dưới đây là các bài tập tôi tự soạn dựa trên chính xác các dạng bài trong 3 đề thi. Nếu bạn làm được hết các bài này, bạn đã sẵn sàng.
+• Logic 1 (Giống Câu 1): Đoạn code sau có lỗi không? Giải thích.
+  public static void main(String[] args) {
+    int[] arr;
+    System.out.println(arr.length);
+}
+• Logic 2 (Giống Câu 2): Đoạn code sau in ra gì?
+  String s = "AB123CD456";
+for (int i = 0; i < s.length(); i++) {
+    if (Character.isDigit(s.charAt(i))) {
+        break;
+    }
+    System.out.print(s.charAt(i));
+}
+• Logic 3 (Giống Câu 4): Giá trị của z là bao nhiêu?
+  int x = 5;
+int y = 10;
+int z = (x-- > 5) ? y : (y / 2);
+// System.out.println(z);
+• Viết hàm 1 (Giống Câu 5): Viết hàm kiemTraSoNguyenTo(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.
+• Viết hàm 2 (Giống Câu 6): Viết chương trình làm việc với mảng số nguyên:
+a) Hàm nhập mảng.
+b) Hàm xuất mảng.
+c) Hàm tìm và trả về phần tử lớn thứ hai trong mảng (không dùng hàm có sẵn).
+• Viết hàm 3 (Giống Câu 7): Viết hàm demKhoangTrang(String str) trả về tổng số ký tự khoảng trắng (’ ’) có trong chuỗi str.
+• Viết hàm 4 (Giống Câu 8): Viết hàm demSoBitMột(byte n) trả về số lượng bit ‘1’ trong biểu diễn nhị phân 8-bit của số n.
+o Ví dụ: n = 22 (nhị phân 00010110) thì hàm trả về 3.
+
+
+📚 PHẦN I: LOGIC VÀ ĐỌC HIỂU MÃ NGUỒN (2.0 ĐIỂM)
+Phần này kiểm tra khả năng “đọc”, “hiểu” và “phát hiện lỗi” trong các đoạn code ngắn.
+1. Dạng câu hỏi 1: Phát hiện lỗi (Cú pháp, Biến chưa khởi tạo)
+• Trọng tâm: Các đề thi (Đề 01, 03) tập trung vào lỗi logic “biến chưa khởi tạo” . Sách bài tập cung cấp các bài luyện tập tốt về lỗi cú pháp cơ bản.
+• Bài tập luyện tập:
+o Bài 1.16: “Chép lại đoạn mã sau vào IDE, tìm và sửa lỗi… public class FixMe1 { ... System.out.println("This code has an error"); ... } // Missing closing brace for class” .
+o Bài 1.17: “Tương tự, tìm và sửa lỗi trong đoạn mã sau… public static void main(String[] args) { System.out.println("Another error here") // Missing semicolon” .
+o Bài 1.18: “Tìm và sửa lỗi sai tên trong đoạn mã sau… system.out.println("What is wrong?"); // 'system' should be 'System'” .
+o Bài 2.26: “Cho đoạn mã sau, hãy tìm lỗi và sửa lại cho đúng… import java.util.Scanner public class FixMe { public static main(String[] args) { ... Scanner sc = new Scanner(System.in) ... } }” .
+2. Dạng câu hỏi 2: Đọc hiểu vòng lặp (break / continue)
+• Trọng tâm: Các đề thi (Đề 01, 02, 03) đều hỏi về kết quả của vòng lặp for khi gặp break (thoát lặp) hoặc continue (bỏ qua lần lặp hiện tại) .
+• Bài tập luyện tập:
+o Hướng dẫn: Tài liệu bài tập không có dạng bài “đọc hiểu và dự đoán kết quả” cho break/continue. Bạn bắt buộc phải ôn tập dạng này trực tiếp từ Câu 2 của cả 3 Đề thi (Đề 01, 02, 03).
+3. Dạng câu hỏi 3: Truyền tham trị (Pass-by-Value)
+• Trọng tâm: Hiểu tại sao hàm swap(int a, int b) không thể thay đổi giá trị của a, b gốc trong main (Câu 3, Đề 01 & 03 ).
+• Bài tập luyện tập:
+o Bài 3.12: “Viết chương trình hoán đổi giá trị của hai biến số nguyên a và b.”.
+o Bài 5.4: “Viết lại bài tập 3.12. Yêu cầu người dùng nhập vào hai số nguyên a và b, sau đó hoán đổi giá trị của chúng và in ra kết quả.” .
+o Hướng dẫn: Khi làm 2 bài tập này, bạn sẽ tự code hoán đổi. Câu hỏi thi là để kiểm tra bạn có hiểu tại sao khi bạn đặt đoạn code hoán đổi này vào một hàm riêng thì nó lại không hoạt động với biến gốc hay không (vì Java truyền tham trị).
+4. Dạng câu hỏi 4: Toán tử (Ba ngôi, Tăng/Giảm)
+• Trọng tâm: Nắm chắc toán tử ba ngôi ? : và sự khác biệt giữa ++x (tiền tố) và x++ (hậu tố) (Câu 4, Đề 01 & 02 ).
+• Bài tập luyện tập:
+o Bài 4.17: “Hãy dự đoán kết quả của các biểu thức sau và viết chương trình để kiểm tra: int a = 5; int b = a++ + ++a;” . (Đây là bài tập hoàn hảo để luyện ++x và x++).
+o Bài 4.19: “Sử dụng toán tử ba ngôi, viết chương trình nhập vào một số và in ra “Số dương” nếu nó >= 0, và “Số âm” nếu nó < 0.”.
+o Bài 4.20: “Sử dụng toán tử ba ngôi, viết chương trình tìm giá trị tuyệt đối của một số nguyên nhập vào.”.
+Nhóm 1: Lỗi Biến chưa khởi tạo
+Đây là dạng lỗi logic phổ biến nhất trong các đề thi bạn cung cấp .
+Bài 1:
+public class PhatHienLoi1 {
+    public static void main(String[] args) {
+        int tuoi;
+        if (tuoi > 18) {
+            System.out.println("Người trưởng thành");
+        }
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 2:
+public class PhatHienLoi2 {
+    public static void main(String[] args) {
+        String ten;
+        System.out.println("Chào bạn: " + ten);
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 3:
+public class PhatHienLoi3 {
+    public static void main(String[] args) {
+        double diemTB;
+        diemTB = diemTB + 10.0;
+        System.out.println(diemTB);
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 4:
+public class PhatHienLoi4 {
+    public static void main(String[] args) {
+        int[] mangSo;
+        System.out.println(mangSo.length);
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Nhóm 2: Lỗi Phạm vi (Scope) và Vòng lặp
+Dạng lỗi này tương tự Câu 1 - Đề 02 , nơi biến i và arr được truy cập bên ngoài phạm vi của chúng.
+Bài 5:
+public class PhatHienLoi5 {
+    public static void main(String[] args) {
+        for(int i = 0; i < 5; i++) {
+            System.out.println(i);
+        }
+        System.out.println("Giá trị i cuối cùng: " + i);
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 6:
+public class PhatHienLoi6 {
+    public static void main(String[] args) {
+        if (true) {
+            String thongBao = "Hello";
+        }
+        System.out.println(thongBao);
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 7:
+public class PhatHienLoi7 {
+    public static void main(String[] args) {
+        int[] arr = new int[10];
+        for (int i = 0; i <= 10; i++) { // Chú ý điều kiện lặp
+            arr[i] = i;
+        }
+    }
+}
+// Gợi ý: Đây là lỗi logic khi chạy (runtime error). Lỗi ở đâu?
+
+Nhóm 3: Lỗi Cú pháp (Dấu ngoặc và Chấm phẩy)
+Dạng lỗi này giống các bài tập 1.16, 1.17 trong tài liệu.
+Bài 8:
+public class PhatHienLoi8 {
+    public static void main(String[] args) {
+        System.out.println("Dòng này thiếu gì đó")
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 9:
+public class PhatHienLoi9 {
+    public static void main(String[] args) {
+        int a = 5;
+        if (a > 3)
+            System.out.println("a lớn hơn 3");
+            a++; // Dòng này có ý đồ gì?
+    }
+}
+// Gợi ý: Code chạy được, nhưng kết quả logic có thể sai. Lỗi cú pháp tiềm ẩn ở đâu?
+Bài 10:
+public class PhatHienLoi10 {
+    public static void main(String[] args) {
+        System.out.println("Thiếu ngoặc");
+    // } // Ngoặc này bị thiếu
+}
+// Gợi ý: Lỗi ở đâu?
+
+
+Bài 11:
+public class PhatHienLoi11 {
+    public static void main(String[] args) {
+        int x = 10;
+        int y = 20
+        int z = x + y;
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+
+Nhóm 4: Lỗi Chữ hoa/thường (Case Sensitivity)
+Dạng lỗi này giống Bài 1.18 (system vs System).
+Bài 12:
+public class PhatHienLoi12 {
+    public static void main(String[] args) {
+        string ten = "Java";
+        System.out.println(ten);
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 13:
+public class PhatHienLoi13 {
+    public static void main(String[] args) {
+        String s = "Hello";
+        System.out.println(s.length()); // Đúng
+        System.out.println(s.Length()); // Sai
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 14:
+public class PhatHienLoi14 {
+    public static void main(String[] args) {
+        int soLuong = 10;
+        System.out.println(soluong); // Chú ý tên biến
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+
+Nhóm 5: Lỗi Cấu trúc (Class/Method)
+Dạng lỗi này giống Bài 2.26 (main thiếu void).
+Bài 15:
+public class PhatHienLoi15 {
+    // Thiếu hàm main
+    System.out.println("Code này không chạy được");
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 16:
+public class PhatHienLoi16 {
+    public static void main(String[] args) {
+        // ...
+    }
+    
+    public static int tinhTong(int a, int b) {
+        int tong = a + b;
+        // Thiếu return
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 17:
+// Tên file: MyClass.java
+public class YourClass { // Tên class khác tên file
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+
+Nhóm 6: Lỗi Gõ phím và Logic cơ bản
+Bài 18:
+public class PhatHienLoi18 {
+    public static void main(String[] args) {
+        int a = 5;
+        if (a = 10) { // Chú ý: đây là phép gán, không phải so sánh
+            System.out.println("a là 10");
+        }
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 19:
+public class PhatHienLoi19 {
+    public static void main(String[] args) {
+        System.out.println("Chuỗi này không "đóng" đúng cách");
+    }
+}
+// Gợi ý: Lỗi ở đâu?
+Bài 20:
+import java.util.Scanner;
+
+public class PhatHienLoi20 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Nhập số: ");
+        int n = sc.nextInt();
+        sc.close();
+    }
+}
+// Gợi ý: Lỗi ở đâu? (Tương tự Bài 2.26 )
+
+Nhóm 1: Đọc hiểu break (Thoát vòng lặp)
+Bài 1:
+public class DocHieu1 {
+    public static void main(String[] args) {
+        for (int i = 0; i < 10; i++) {
+            if (i == 5) {
+                break;
+            }
+            System.out.print(i + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 2: (Giống Đề 01)
+public class DocHieu2 {
+    public static void main(String[] args) {
+        int[] arr = {2, 4, 6, 8, 10, 12};
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] > 8) {
+                break;
+            }
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 3:
+public class DocHieu3 {
+    public static void main(String[] args) {
+        String s = "Hello World";
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == ' ') {
+                break;
+            }
+            System.out.print(c);
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 4:
+public class DocHieu4 {
+    public static void main(String[] args) {
+        int tong = 0;
+        for (int i = 1; i < 20; i++) {
+            tong += i;
+            if (tong > 10) {
+                break;
+            }
+            System.out.print(i + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+
+Nhóm 2: Đọc hiểu continue (Bỏ qua lần lặp)
+Bài 5:
+public class DocHieu5 {
+    public static void main(String[] args) {
+        for (int i = 0; i < 10; i++) {
+            if (i % 2 == 0) { // Nếu i là số chẵn
+                continue;
+            }
+            System.out.print(i + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 6: (Giống Đề 02, 03)
+public class DocHieu6 {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50, 60};
+        for (int i = 0; i < arr.length; i++) {
+            if (i < 3) {
+                continue;
+            }
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 7:
+public class DocHieu7 {
+    public static void main(String[] args) {
+        String s = "Java Programming";
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            // Bỏ qua các nguyên âm a, o
+            if (c == 'a' || c == 'o') {
+                continue;
+            }
+            System.out.print(c);
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 8:
+public class DocHieu8 {
+    public static void main(String[] args) {
+        int[] arr = {1, 5, 9, 12, 15, 20};
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] % 3 == 0) { // Bỏ qua số chia hết cho 3
+                continue;
+            }
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+
+Nhóm 3: Đọc hiểu while và do-while
+Bài 9:
+public class DocHieu9 {
+    public static void main(String[] args) {
+        int i = 0;
+        while (i < 5) {
+            System.out.print(i + " ");
+            i++;
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+
+
+Bài 10:
+public class DocHieu10 {
+    public static void main(String[] args) {
+        int i = 0;
+        while (true) { // Vòng lặp vô hạn?
+            if (i > 4) {
+                break;
+            }
+            System.out.print(i + " ");
+            i++;
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 11:
+public class DocHieu11 {
+    public static void main(String[] args) {
+        int i = 10;
+        do {
+            System.out.print(i + " ");
+            i++;
+        } while (i < 5); // Điều kiện sai ngay từ đầu
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 12:
+public class DocHieu12 {
+    public static void main(String[] args) {
+        int i = 0;
+        while (i < 10) {
+            i++;
+            if (i % 2 == 1) { // Nếu i lẻ
+                continue;
+            }
+            System.out.print(i + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+
+Nhóm 4: Đọc hiểu Vòng lặp lồng nhau (Nested Loops)
+Bài 13:
+public class DocHieu13 {
+    public static void main(String[] args) {
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(i + "," + j + " | ");
+            }
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 14:
+public class DocHieu14 {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 3; i++) {
+            for (int j = 1; j <= 3; j++) {
+                if (j == 2) {
+                    break; // break này ảnh hưởng vòng lặp nào?
+                }
+                System.out.print(j + " ");
+            }
+            System.out.println("---");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 15:
+public class DocHieu15 {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 2; i++) {
+            for (int j = 1; j <= 3; j++) {
+                if (j == 2) {
+                    continue; // continue này ảnh hưởng vòng lặp nào?
+                }
+                System.out.print(j + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 16: (Giống Câu 3 - Đề 02)
+public class DocHieu16 {
+    public static void main(String[] args) {
+        int n = 3;
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra hình gì? (Hoặc kết quả gì?)
+
+Nhóm 5: Đọc hiểu Tình huống logic phức tạp
+Bài 17:
+public class DocHieu17 {
+    public static void main(String[] args) {
+        for (int i = 0; i < 5; i++) {
+            System.out.print(i + " ");
+            i = i + 1; // i bị thay đổi cả trong vòng lặp
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 18:
+public class DocHieu18 {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5, 6};
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] % 2 == 0) {
+                continue;
+            } else {
+                System.out.print(arr[i] + " ");
+            }
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 19:
+public class DocHieu19 {
+    public static void main(String[] args) {
+        // Vòng lặp for-each (Giống Bài 3.28)
+        int[] arr = {10, 20, 30, 40};
+        for (int x : arr) {
+            if (x == 30) {
+                break;
+            }
+            System.out.print(x + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+Bài 20:
+public class DocHieu20 {
+    public static void main(String[] args) {
+        int n = 10;
+        int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+        for (int i = 0; i < n; i++) {
+            if (i % 2 == 1) { // Nếu i lẻ
+                continue;
+            }
+            if (i > 5) {
+                break;
+            }
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+Hỏi: Đoạn code trên in ra kết quả gì?
+
+💻 PHẦN II: VIẾT CHƯƠNG TRÌNH (8.0 ĐIỂM)
+Phần này quyết định 80% điểm số. Bạn cần luyện viết thành thạo 4 dạng hàm sau:
+1. Dạng 1 (Câu 5): Hàm cơ bản (Max/Min, Tính tổng) (2.0 điểm)
+• Trọng tâm: Viết một hàm đơn giản nhận tham số (3 số nguyên, hoặc 1 số n) và trả về kết quả (số lớn nhất, số nhỏ nhất, hoặc tổng).
+• Bài tập luyện tập:
+o Bài 4.24: “Viết chương trình nhập vào 3 số và tìm ra số lớn nhất.” (Tương tự Câu 5 - Đề 01 ).
+o Bài 4.25: “Viết chương trình nhập vào 3 số và tìm ra số nhỏ nhất.” (Tương tự Câu 5 - Đề 02 ).
+o Bài 7.13: “Viết hàm int findMax(int a, int b) trả về số lớn hơn trong hai số nguyên.”.
+o Bài 7.24: “Viết 3 phiên bản nạp chồng của hàm findMax để tìm giá trị lớn nhất của: hai số int, ba số int, và hai số double.” (Bài tập chuẩn nhất cho Đề 01).
+o Bài 6.13: “In ra tất cả các số chẵn từ 1 đến 100.” (Bài tập này có logic vòng lặp và kiểm tra i % 2 == 0 tương tự Câu 5 - Đề 03 ).
+2. Dạng 2 (Câu 6): Thao tác Mảng (Nhập, Xuất, Xử lý) (2.0 điểm)
+• Trọng tâm: Câu này luôn có 3 phần: (a) Nhập mảng, (b) Xuất mảng, và (c) Xử lý mảng (Sắp xếp hoặc Tính tổng).
+• Bài tập luyện tập:
+o Nhập/Xuất mảng:
+• Bài 3.5: “Khai báo và In mảng… Sử dụng vòng lặp để duyệt và in tất cả các phần tử của mảng ra màn hình.” .
+• Bài 7.15: “Viết hàm void printArray(String[] arr) nhận vào một mảng chuỗi và in tất cả các phần tử của nó…”.
+o Tính tổng mảng:
+• Bài 3.6: “Tính tổng mảng. Cho một mảng số nguyên. Viết chương trình tính tổng của tất cả các phần tử trong mảng…” (Giống hệt Câu 6c - Đề 03 ).
+o Sắp xếp mảng (KHÔNG DÙNG HÀM CÓ SẴN):
+• Hướng dẫn: Các đề thi (Đề 01, 02) đều yêu cầu rõ “không sử dụng hàm sắp xếp có sẵn trong java”. Bạn bắt buộc phải học thuộc code của một trong hai thuật toán sau:
+• Bài 7.11 (Thực hành thêm): “Cài đặt hàm void bubbleSort(int[] arr) sử dụng thuật toán Sắp xếp nổi bọt.”.
+• Bài 7.9: “Cài đặt hàm void selectionSort(int[] arr) để sắp xếp một mảng… bằng thuật toán Sắp xếp lựa chọn.” .
+3. Dạng 3 (Câu 7): Xử lý Chuỗi (2.0 điểm)
+• Trọng tâm: Dùng vòng lặp for và charAt(i) để duyệt qua chuỗi và thực hiện Đếm/Thay thế/Xử lý.
+• Bài tập luyện tập:
+o Bài 5.28: “Viết chương trình yêu cầu người dùng nhập vào một chuỗi và một ký tự. Đếm số lần xuất hiện của ký tự đó trong chuỗi.” (Giống hệt Câu 7 - Đề 01 ).
+o Bài 5.27: “Viết chương trình yêu cầu người dùng nhập vào một chuỗi. Đếm số lượng nguyên âm (a, e, i, o, u) trong chuỗi đó.” (Cùng logic duyệt và đếm).
+o Hướng dẫn:
+• Để làm Câu 7 - Đề 02 (Thay thế ký tự): Dùng logic y hệt Bài 5.28, nhưng thay vì dem++, bạn tạo một chuỗi ketQua mới và cộng ký tự x (nếu kyTu == 'a') hoặc cộng kyTu (nếu khác ‘a’) vào ketQua.
+• Để làm Câu 7 - Đề 03 (Đếm từ): Dùng logic y hệt Bài 5.28, nhưng bạn đếm kyTu == ' ' (khoảng trắng) và trả về (số khoảng trắng + 1).
+4. Dạng 4 (Câu 8): Thao tác Bit (Câu khó - 2.0 điểm)
+• Trọng tâm: Đây là dạng bài quan trọng vì nó không có trong sách bài tập. Sau khi rà soát toàn bộ 15 trang tài liệu “Tập bài tập”, không có bất kỳ bài tập nào về thao tác bit (bitwise operators).
+• Bài tập luyện tập:
+o Bạn bắt buộc phải ôn tập dạng bài này trực tiếp từ Câu 8 của cả 3 Đề thi:
+• Câu 8 - Đề 01: “Hoán đổi 4 bit cao và 4 bit thấp của một số n kiểu byte.” .
+• Câu 8 - Đề 02: “Hoán đổi các bit chẵn và bit lẻ của một số nguyên…” .
+• Câu 8 - Đề 03: “Đảo ngược các bit của một số n kiểu byte.” .
+o Hướng dẫn: Bạn cần học thuộc 3 kỹ thuật: Mặt nạ bit (dùng &), Gộp bit (dùng |), Dịch bit trái (<<) và Dịch bit phải (>>).
+Page 2 of 2
+
+

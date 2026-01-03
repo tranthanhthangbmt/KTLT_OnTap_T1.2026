@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiến Lược Làm Bài - KTLT Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-marker {
+            flex-shrink: 0;
+            width: 3rem;
+            height: 3rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background-color: var(--background-color);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            /* Fallback */
+            border: 1px solid var(--border-color);
+            flex-grow: 1;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1.5rem;
+            top: 3rem;
+            bottom: -2rem;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="../index.html" class="logo">KTLT Review</a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Trang chủ</a>
+                <a href="structure.html" class="nav-link">Cấu trúc & Trọng số</a>
+                <a href="strategy.html" class="nav-link active">Chiến lược</a>
+                <a href="exam1.html" class="nav-link">Đề 01</a>
+                <a href="exam2.html" class="nav-link">Đề 02</a>
+                <a href="exam3.html" class="nav-link">Đề 03</a>
+                <a href="practice.html" class="nav-link">Luyện tập sâu</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="padding: 2rem 0; text-align: left;">
+            <h1>Chiến Lược 90 Phút Tối Ưu</h1>
+            <p>Nguyên tắc vàng: Ưu tiên tối đa hóa 8.0 điểm (80%) của Phần II (Viết chương trình) trước.</p>
+        </section>
+
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="timeline-item">
+                <div class="timeline-marker">5'</div>
+                <div class="timeline-content">
+                    <h3>Giai đoạn 1: Khởi động & Đọc đề</h3>
+                    <p><strong>Mục tiêu:</strong> Nắm tổng quan đề thi.</p>
+                    <p>Đọc lướt toàn bộ 8 câu hỏi để xác định dạng bài:</p>
+                    <ul>
+                        <li>Câu 6 (Mảng) là sắp xếp hay tính tổng?</li>
+                        <li>Câu 8 (Bit) là dạng quen thuộc hay lạ?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">50'</div>
+                <div class="timeline-content">
+                    <h3 style="color: var(--success-color);">Giai đoạn 2: Chinh phục 8.0 điểm (Phần II)</h3>
+                    <p><strong>Mục tiêu:</strong> Làm phần Viết chương trình trước để chắc chắn có điểm.</p>
+                    <ol>
+                        <li><strong>Ưu tiên 1 (4.0đ):</strong> Làm ngay Câu 5 (Hàm cơ bản) và Câu 6 (Mảng). Đây là điểm
+                            "an toàn" nhất.</li>
+                        <li><strong>Ưu tiên 2 (2.0đ):</strong> Làm Câu 7 (Xử lý chuỗi).</li>
+                        <li><strong>Ưu tiên 3 (2.0đ):</strong> Làm Câu 8 (Bit). Nếu thấy khó, hãy viết ý tưởng hoặc code
+                            từng phần để lấy điểm thành phần.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">20'</div>
+                <div class="timeline-content">
+                    <h3 style="color: var(--primary-color);">Giai đoạn 3: Hoàn tất 2.0 điểm (Phần I)</h3>
+                    <p><strong>Mục tiêu:</strong> Giải quyết 4 câu Logic & Đọc hiểu.</p>
+                    <p>Lúc này tâm lý đã thoải mái hơn. Bình tĩnh phân tích:</p>
+                    <ul>
+                        <li>Biến đã khởi tạo chưa?</li>
+                        <li>Logic <code>break</code> vs <code>continue</code>.</li>
+                        <li>Toán tử <code>++x</code> vs <code>x++</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">15'</div>
+                <div class="timeline-content">
+                    <h3>Giai đoạn 4: Rà soát & Bảo vệ điểm</h3>
+                    <p><strong>Mục tiêu:</strong> Không mất điểm vì lỗi ngớ ngẩn (thiếu chấm phẩy, sai ngoặc).</p>
+                    <p>Kiểm tra kỹ cú pháp code Phần II. Đảm bảo các giải thích ở Phần I là rõ ràng.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="exam1.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">Bắt đầu luyện đề
+                ngay &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KTLT Review - Tài liệu ôn tập nội bộ.</p>
+        </div>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

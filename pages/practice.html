@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Tập Chuyên Sâu - KTLT Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="../index.html" class="logo">KTLT Review</a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Trang chủ</a>
+                <a href="structure.html" class="nav-link">Cấu trúc & Trọng số</a>
+                <a href="strategy.html" class="nav-link">Chiến lược</a>
+                <a href="exam1.html" class="nav-link">Đề 01</a>
+                <a href="exam2.html" class="nav-link">Đề 02</a>
+                <a href="exam3.html" class="nav-link">Đề 03</a>
+                <a href="practice.html" class="nav-link active">Luyện tập sâu</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="padding: 2rem 0; text-align: left;">
+            <h1>Hướng Dẫn Ôn Tập Chuyên Sâu</h1>
+            <p>Phân tích 4 dạng bài cốt lõi (Phần II) để nắm chắc 8.0 điểm. Hãy học thuộc các "Mẫu Code" dưới đây.</p>
+        </section>
+
+        <section class="grid" style="grid-template-columns: 1fr;">
+
+            <!-- DẠNG 1 -->
+            <div class="card">
+                <h2 style="color: var(--primary-color);">Dạng 1: Thao Tác Mảng (2.0đ)</h2>
+                <p>Câu 6 luôn yêu cầu 3 phần: Nhập, Xuất và Sắp xếp (hoặc tính tổng). Đây là câu "ăn điểm" chắc chắn.
+                </p>
+                <div class="group-items">
+                    <!-- Mẫu 1 -->
+                    <!-- Mẫu 1.1 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 1.1:</strong> Nhập Mảng từ bàn phím (Scanner).
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Dùng <code>Scanner</code> để đọc dữ liệu.</li>
+                                    <li>Dùng vòng lặp <code>for</code> chạy từ <code>0</code> đến <code>n-1</code>.</li>
+                                    <li>Trong vòng lặp, in ra thông báo nhập và gán giá trị vào <code>a[i]</code>.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static void nhapMang(int[] a, int n, Scanner sc) {
+    System.out.println("Nhập mảng:");
+    for (int i = 0; i < n; i++) {
+        System.out.print("a[" + i + "] = ");
+        a[i] = sc.nextInt();
+    }
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 1.2 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 1.2:</strong> Nhập Mảng Ngẫu Nhiên (Random).
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Dùng lớp <code>Random</code> trong thư viện <code>java.util</code>.</li>
+                                    <li>Dùng <code>rand.nextInt(max)</code> để sinh số từ 0 đến max-1.</li>
+                                    <li>Gán giá trị ngẫu nhiên vào <code>a[i]</code> trong vòng lặp.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>import java.util.Random;
+public static void nhapMangNgauNhien(int[] a, int n) {
+    Random rand = new Random();
+    for (int i = 0; i < n; i++) {
+        a[i] = rand.nextInt(101); // 0-100
+    }
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 1.3 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 1.3:</strong> Xuất Mảng.
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Duyệt vòng lặp từ đầu đến cuối mảng.</li>
+                                    <li>Dùng <code>System.out.print</code> (không xuống dòng) để in các phần tử trên 1
+                                        dòng.</li>
+                                    <li>Cộng thêm khoảng trắng <code>" "</code> sau mỗi số.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static void xuatMang(int[] a, int n) {
+    for (int i = 0; i < n; i++) {
+        System.out.print(a[i] + " ");
+    }
+    System.out.println();
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 2 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 2:</strong> Sắp Xếp Nổi Bọt (Bubble Sort) - CỰC QUAN TRỌNG.
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Dùng 2 vòng lặp lồng nhau.</li>
+                                    <li>Vòng ngoài <code>i</code>: 0 đến <code>n-2</code>.</li>
+                                    <li>Vòng trong <code>j</code>: <code>i+1</code> đến <code>n-1</code>.</li>
+                                    <li>So sánh <code>a[i]</code> và <code>a[j]</code>. Đổi chỗ nếu sai thứ tự.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static void sapXep(int[] a, int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            // Tăng dần: a[i] > a[j]
+            // Giảm dần: a[i] < a[j]
+            if (a[i] > a[j]) { 
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DẠNG 2 -->
+            <div class="card">
+                <h2 style="color: var(--secondary-color);">Dạng 2: Hàm Cơ Bản (2.0đ)</h2>
+                <p>Câu 5 - Dễ nhất đề. Chỉ cần viết 1 hàm duy nhất.</p>
+                <div class="group-items">
+                    <!-- Mẫu 1 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 1:</strong> Tìm Max/Min 3 số.
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Khai báo <code>max = a</code> (giả định số đầu lớn nhất).</li>
+                                    <li>So sánh <code>max</code> với <code>b</code>, nếu nhỏ hơn thì cập nhật.</li>
+                                    <li>So sánh <code>max</code> với <code>c</code>, nếu nhỏ hơn thì cập nhật.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static int timMax(int a, int b, int c) {
+    int max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+    return max;
+}
+// Tìm Min thì đổi tên biến thành min và dấu > thành <</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 2 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 2:</strong> Tính tổng có điều kiện.
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn (Ví dụ tổng chẵn):</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Khởi tạo <code>tong = 0</code>.</li>
+                                    <li>Vòng lặp <code>i</code> từ 1 đến <code>n</code>.</li>
+                                    <li>Nếu <code>i % 2 == 0</code> thì cộng vào tổng.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static int tinhTongChan(int n) {
+    int tong = 0;
+    for (int i = 0; i <= n; i++) {
+        if (i % 2 == 0) { // Kiểm tra chẵn
+            tong += i;
+        }
+    }
+    return tong;
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DẠNG 3 -->
+            <div class="card">
+                <h2 style="color: var(--warning-color);">Dạng 3: Xử Lý Chuỗi (2.0đ)</h2>
+                <p>Câu 7 - Kỹ thuật cốt lõi là duyệt chuỗi bằng vòng lặp <code>for</code> và <code>charAt(i)</code>.</p>
+                <div class="group-items">
+                    <!-- Mẫu 1 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 1:</strong> Đếm ký tự.
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Khởi tạo biến đếm <code>count = 0</code>.</li>
+                                    <li>Duyệt chuỗi <code>for (int i=0; i&lt;str.length(); i++)</code>.</li>
+                                    <li>Nếu <code>str.charAt(i)</code> bằng ký tự cần tìm -> tăng đếm.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static int demKyTu(String str) {
+    int count = 0;
+    for (int i = 0; i < str.length(); i++) {
+        if (str.charAt(i) == 'a') {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 2 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 2:</strong> Thay thế ký tự (Tạo chuỗi mới).
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>String trong Java bất biến -> Phải tạo chuỗi mới.</li>
+                                    <li>Khởi tạo <code>res = ""</code>.</li>
+                                    <li>Duyệt chuỗi cũ, nếu gặp ký tự cần thay thì cộng ký tự mới vào <code>res</code>.
+                                    </li>
+                                    <li>Ngược lại cộng ký tự cũ vào <code>res</code>.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static String thayThe(String str) {
+    String ketQua = "";
+    for (int i = 0; i < str.length(); i++) {
+        char c = str.charAt(i);
+        if (c == 'a') {
+            ketQua += 'x'; // Thay 'a' bằng 'x'
+        } else {
+            ketQua += c;   // Giữ nguyên ký tự khác
+        }
+    }
+    return ketQua;
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 3 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 3:</strong> Đếm số từ (Dùng Split).
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Kiểm tra chuỗi rỗng/null trước.</li>
+                                    <li>Dùng <code>str.split(" ")</code> hoặc <code>split("\\s+")</code> để tách mảng
+                                        từ.</li>
+                                    <li>Trả về độ dài mảng.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static int demSoTu(String str) {
+    if (str == null || str.isEmpty()) return 0;
+    // Cắt chuỗi dựa trên khoảng trắng
+    String[] words = str.split(" "); 
+    return words.length;
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DẠNG 4 -->
+            <div class="card">
+                <h2 style="color: var(--error-color);">Dạng 4: Thao Tác Bit (2.0đ - Nâng Cao)</h2>
+                <p>Câu 8 - Để lấy điểm 9-10. Cần nhớ các "Mặt nạ" (Mask) Hexa.</p>
+
+                <div class="grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div
+                        style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                        <strong style="color: var(--primary-color)">0xF0 (1111 0000)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Lấy 4 bit cao</p>
+                    </div>
+                    <div
+                        style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                        <strong style="color: var(--primary-color)">0x0F (0000 1111)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Lấy 4 bit thấp</p>
+                    </div>
+                    <div
+                        style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                        <strong style="color: var(--primary-color)">0xAA... (1010...)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Lấy bit LẺ</p>
+                    </div>
+                    <div
+                        style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                        <strong style="color: var(--primary-color)">0x55... (0101...)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Lấy bit CHẴN</p>
+                    </div>
+                </div>
+
+                <div class="group-items">
+                    <!-- Mẫu 1 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 1:</strong> Hoán đổi 4 bit Cao/Thấp (Byte).
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Lấy 4 bit cao: <code>(n & 0xF0) >> 4</code> (dịch xuống thấp).</li>
+                                    <li>Lấy 4 bit thấp: <code>(n & 0x0F) &lt;&lt; 4</code> (dịch lên cao).</li>
+                                    <li>Gộp lại bằng OR (<code>|</code>).</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static int swapHighLow(byte n) {
+    int high = (n & 0xF0) >> 4; // Lấy cao, dịch xuống thấp
+    int low = (n & 0x0F) << 4;  // Lấy thấp, dịch lên cao
+    return high | low;          // Gộp lại
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 2 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 2:</strong> Hoán đổi bit Chẵn/Lẻ (Int).
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Lấy bit lẻ: <code>n & 0xAAAAAAAA</code> -> Dịch phải 1.</li>
+                                    <li>Lấy bit chẵn: <code>n & 0x55555555</code> -> Dịch trái 1.</li>
+                                    <li>Gộp lại bằng OR.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static int swapOddEven(int n) {
+    int odd = n & 0xAAAAAAAA;  // Lấy bit lẻ
+    int even = n & 0x55555555; // Lấy bit chẵn
+    // Lẻ dịch phải 1, Chẵn dịch trái 1 -> Gộp
+    return (odd >>> 1) | (even << 1);
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Mẫu 3 -->
+                    <div class="exercise-item" style="margin-bottom: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                <strong>Mẫu 3:</strong> Đảo ngược thứ tự Bit (Byte) - Dễ nhớ nhất.
+                            </summary>
+                            <div class="solution-guide"
+                                style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Vòng lặp 8 lần.</li>
+                                    <li>Mỗi lần lặp: Dịch kết quả sang trái 1 bit.</li>
+                                    <li>Lấy bit cuối cùng của <code>n</code> (n & 1) cộng vào kết quả.</li>
+                                    <li>Dịch <code>n</code> sang phải 1 bit.</li>
+                                </ul>
+                                <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                    <pre><code>public static int reverseBits(byte n) {
+    int result = 0;
+    for (int i = 0; i < 8; i++) {
+        result = result << 1;   // 1. Tạo chỗ trống
+        int bit = n & 1;        // 2. Lấy bit cuối của n
+        result = result | bit;  // 3. Gán vào result
+        n = (byte)(n >> 1);     // 4. Bỏ bit cuối của n đi
+    }
+    return result;
+}</code></pre>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGÂN HÀNG BÀI TẬP -->
+            <section class="card" style="margin-top: 2rem;">
+                <h2
+                    style="color: var(--text-color); border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+                    NGÂN HÀNG BÀI TẬP TỰ LUYỆN
+                </h2>
+
+                <!-- PHẦN I -->
+                <div class="exercise-group">
+                    <h3 style="color: var(--secondary-color);">PHẦN I: LOGIC & ĐỌC HIỂU (2.0đ)</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;"><em>Mục tiêu: Đọc code -> Dự đoán -> Nhấn
+                            "Xem đáp án" để kiểm tra.</em></p>
+
+                    <!-- Group 1: Lỗi Biến -->
+                    <div class="exercise-group" style="margin-top: 1rem;">
+                        <!-- Group 1: Lỗi Biến -->
+                        <h4 style="font-size: 1rem; color: var(--text-color);">1. Lỗi Cú Pháp & Biến</h4>
+                        <div class="group-items">
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 12:</strong> Lỗi Khai Báo String (Viết thường)
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>string ten = "Java";</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Lỗi sai ở đâu?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Sai:</span> Chữ <code>string</code>
+                                            viết thường. <br>
+                                            <span style="color: var(--success-color);">Sửa:</span> Phải là
+                                            <code>String</code> (viết hoa).
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 14:</strong> Lỗi Tên Biến (Phân biệt hoa thường)
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int soLuong = 10;
+// ...
+System.out.println(soluong);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Lỗi sai ở đâu?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Sai:</span> Tên biến không khớp
+                                            (<code>soluong</code> khác <code>soLuong</code>). <br>
+                                            <span style="color: var(--success-color);">Giải thích:</span> Java phân biệt
+                                            hoa/thường.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 18:</strong> Lỗi Toán Tử (Gán trong if)
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>if (a = 10) {
+    // ...
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Lỗi sai ở đâu?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Sai:</span> Dùng dấu gán
+                                            <code>=</code> trong điều kiện. <br>
+                                            <span style="color: var(--success-color);">Sửa:</span> Phải dùng toán tử so
+                                            sánh <code>==</code>.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Lỗi Logic:</strong> Biến chưa khởi tạo
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int tuoi;
+if (tuoi > 18) {
+    System.out.println("Người trưởng thành");
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Lỗi sai ở đâu?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Sai:</span> Biến <code>tuoi</code>
+                                            chưa được khởi tạo giá trị ban đầu. <br>
+                                            <span style="color: var(--success-color);">Giải thích:</span> Biến cục bộ
+                                            bắt buộc phải có giá trị trước khi sử dụng.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Lỗi Phạm Vi (Scope):</strong> Biến trong vòng lặp
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>for(int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+System.out.println("Cuối cùng: " + i);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Lỗi sai ở đâu?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Sai:</span> Biến <code>i</code> chỉ
+                                            tồn tại trong vòng lặp <code>for</code>. <br>
+                                            <span style="color: var(--success-color);">Sửa:</span> Khai báo
+                                            <code>int i;</code> bên ngoài vòng lặp nếu muốn dùng sau đó.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Lỗi Phép Toán:</strong> Chia Nguyên (Integer Division)
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>double x = 1 / 2;
+System.out.println(x);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Kết quả in ra là gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Kết quả:</span> <code>0.0</code>
+                                            <br>
+                                            <span style="color: var(--success-color);">Giải thích:</span>
+                                            <code>1 / 2</code> là chia nguyên = 0. Sau đó mới ép kiểu sang double.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Lỗi So Sánh Chuỗi:</strong> Dùng == thay vì equals
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>String s1 = new String("Java");
+String s2 = new String("Java");
+if (s1 == s2) { ... }</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Điều kiện đúng hay sai?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Sai:</span> <code>==</code> so sánh
+                                            địa chỉ bộ nhớ. <br>
+                                            <span style="color: var(--success-color);">Sửa:</span> Dùng
+                                            <code>s1.equals(s2)</code>.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Lỗi Logic:</strong> String Bất Biến (Immutability)
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>String s = "hello";
+s.toUpperCase();
+System.out.println(s);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: In ra kết quả gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span>
+                                            <code>hello</code> (vẫn viết thường). <br>
+                                            <span style="color: var(--error-color);">Lý do:</span> String là bất biến.
+                                            Hàm k trả về chuỗi mới mà không sửa chuỗi cũ.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: Đọc Hiểu Code -->
+                    <div class="exercise-group" style="margin-top: 1rem;">
+                        <h4 style="font-size: 1rem; color: var(--text-color);">2. Đọc Hiểu Code (Predict Output)</h4>
+                        <div class="group-items">
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 5:</strong> Vòng lặp For & Continue
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>for (int i = 0; i < 10; i++) {
+    if (i % 2 == 0) continue;
+    System.out.print(i + " ");
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: In ra kết quả gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span>
+                                            <code>1 3 5 7 9</code> <br>
+                                            (Bỏ qua các số chẵn do lệnh continue).
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 6 (Mảng):</strong> Duyệt mảng & Continue
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int[] arr = {10, 20, 30, 40};
+for (int i = 0; i < arr.length; i++) {
+    if (i < 2) continue;
+    System.out.print(arr[i] + " ");
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Chương trình làm gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span>
+                                            <code>30 40</code> <br>
+                                            (Bỏ qua 2 phần tử đầu tiên tại index 0 và 1).
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Toán tử ++:</strong> Tiền tố (Pre-increment)
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int x = 5;
+int y = ++x;</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Giá trị x, y?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <strong>Tiền tố (++x):</strong> Tăng trước -> gán sau. <br>
+                                            x = 6, y = 6.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Vòng lặp lồng nhau:</strong> Break
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= 3; j++) {
+        if (j == 2) break;
+        System.out.print(j + " ");
+    }
+    System.out.println("---");
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Kết quả in ra là gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span> <br>
+                                            <code>1 ---</code> <br>
+                                            <code>1 ---</code> <br>
+                                            <code>1 ---</code> <br>
+                                            (Lệnh <code>break</code> chỉ thoát khỏi vòng lặp trong (j)).
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Vòng lặp While:</strong> Continue
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int i = 0;
+while (i < 5) {
+    i++;
+    if (i % 2 == 0) continue;
+    System.out.print(i + " ");
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Kết quả in ra là gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span>
+                                            <code>1 3 5</code> <br>
+                                            (Số chẵn bị bỏ qua).
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Lỗi Chỉ Số Mảng:</strong> IndexOutOfBounds
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int[] a = {10, 20};
+System.out.println(a[2]);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Chuyện gì xảy ra?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--error-color);">Lỗi Runtime:</span>
+                                            <code>ArrayIndexOutOfBoundsException</code>. <br>
+                                            Mảng có 2 phần tử (index 0, 1). Index 2 vượt quá giới hạn.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Switch-Case:</strong> Thiếu Break
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int n = 1;
+switch(n) {
+    case 1: System.out.print("A");
+    case 2: System.out.print("B"); break;
+    default: System.out.print("C");
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: In ra kết quả gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span> <code>AB</code>.
+                                            <br>
+                                            <span style="color: var(--error-color);">Giải thích:</span> Trôi lệnh từ
+                                            case 1 xuống case 2.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Vòng lặp Do-While:</strong> Luôn chạy 1 lần
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int i = 10;
+do {
+    System.out.print(i + " ");
+    i++;
+} while (i < 5);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Kết quả in ra là gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span> <code>10</code>.
+                                            <br>
+                                            <span style="color: var(--success-color);">Giải thích:</span> do-while chạy
+                                            trước kiểm tra sau.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Thứ tự nối chuỗi:</strong> String Concatenation
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>System.out.println("A" + 1 + 2);
+System.out.println(1 + 2 + "B");</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Kết quả in ra là gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span> <br>
+                                            <code>A12</code> (Chuỗi+Số->Chuỗi). <br>
+                                            <code>3B</code> (Số+Số->Số).
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Short-Circuit Logic:</strong> Toán tử &&
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>int x = 5;
+if (x > 10 && ++x > 0) { ... }
+System.out.println(x);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Giá trị của x?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span> <code>5</code>.
+                                            <br>
+                                            <span style="color: var(--success-color);">Giải thích:</span> Vế đầu sai ->
+                                            dừng -> vế sau không chạy.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Tính toán ASCII:</strong> Char + Integer
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>char c = 'A';
+System.out.println(c + 1);</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Kết quả in ra là gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span> <code>66</code>.
+                                            <br>
+                                            <span style="color: var(--success-color);">Giải thích:</span> 'A' (65) + 1 =
+                                            66.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="exercise-item" style="margin-bottom: 0.5rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Assignment vs Comparison:</strong> Gán trong IF
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <pre><code>boolean b = false;
+if (b = true) {
+    System.out.println("True");
+}</code></pre>
+                                        <p style="font-size: 0.9rem; margin: 0.5rem 0;">Hỏi: Kết quả in ra là gì?</p>
+                                        <button class="btn btn-sm btn-primary reveal-btn">Xem đáp án</button>
+                                        <div class="quiz-answer"
+                                            style="display: none; margin-top: 0.5rem; background: var(--background-color); padding: 0.5rem; border-radius: 4px;">
+                                            <span style="color: var(--success-color);">Kết quả:</span>
+                                            <code>True</code>. <br>
+                                            <span style="color: var(--error-color);">Lưu ý:</span> <code>b = true</code>
+                                            trả về true.
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 2rem 0;">
+
+                <div class="exercise-group">
+                    <h3 style="color: var(--primary-color);">PHẦN II: VIẾT CHƯƠNG TRÌNH (8.0đ)</h3>
+
+                    <div class="exercise-group" style="margin-top: 1rem;">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">1. Dạng Hàm Cơ Bản</h4>
+                        <div class="group-items">
+
+                            <!-- Bài 4.24 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 4.24:</strong> Tìm số lớn nhất trong 3 số (Nhập từ bàn phím).
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Khai báo 3 biến <code>a, b, c</code>.</li>
+                                            <li>Giả sử <code>max = a</code>.</li>
+                                            <li>So sánh <code>max</code> với <code>b</code>, nếu <code>b > max</code>
+                                                thì
+                                                cập nhật <code>max = b</code>.</li>
+                                            <li>So sánh <code>max</code> với <code>c</code>, nếu <code>c > max</code>
+                                                thì
+                                                cập nhật <code>max = c</code>.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static int timMax(int a, int b, int c) {
+    int max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+    return max;
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Bài 4.25 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 4.25:</strong> Tìm số nhỏ nhất trong 3 số.
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Khai báo 3 biến <code>a, b, c</code>.</li>
+                                            <li>Giả sử <code>min = a</code> (số đầu tiên là nhỏ nhất).</li>
+                                            <li>So sánh <code>min</code> với <code>b</code>: Nếu <code>b &lt; min</code>
+                                                thì
+                                                cập nhật <code>min = b</code>.</li>
+                                            <li>So sánh <code>min</code> với <code>c</code>: Nếu <code>c &lt; min</code>
+                                                thì
+                                                cập nhật <code>min = c</code>.</li>
+                                            <li>Trả về giá trị <code>min</code>.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static int timMin(int a, int b, int c) {
+    int min = a;
+    if (b < min) min = b;
+    if (c < min) min = c;
+    return min;
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Bài 7.13 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 7.13:</strong> Viết hàm tìm Max của 2 số nguyên.
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Viết hàm nhận vào 2 tham số <code>int a, int b</code>.</li>
+                                            <li>So sánh nếu <code>a > b</code> thì trả về <code>a</code>.</li>
+                                            <li>Ngược lại trả về <code>b</code>.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static int findMax(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Bài 6.13 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 6.13:</strong> In các số chẵn từ 1 đến 100.
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Sử dụng vòng lặp <code>for</code> kiểm tra biến <code>i</code> chạy từ 1
+                                                đến
+                                                100.</li>
+                                            <li>Trong mỗi lần lặp, kiểm tra nếu <code>i</code> chia hết cho 2
+                                                (<code>i % 2 == 0</code>).</li>
+                                            <li>Nếu đúng là số chẵn, in <code>i</code> ra màn hình kèm theo khoảng
+                                                trắng.
+                                            </li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>for (int i = 1; i <= 100; i++) {
+    if (i % 2 == 0) {
+        System.out.print(i + " ");
+    }
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group" style="margin-top: 1rem;">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">2. Dạng Thao Tác Mảng</h4>
+                        <div class="group-items">
+
+                            <!-- Bài 3.5 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 3.5:</strong> Nhập vào mảng và In ra màn hình.
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li><strong>Nhập mảng:</strong>
+                                                <ul>
+                                                    <li>Nhập số nguyên <code>n</code> (số lượng phần tử).</li>
+                                                    <li>Khởi tạo mảng <code>arr</code> với kích thước <code>n</code>.
+                                                    </li>
+                                                    <li>Dùng vòng lặp <code>for (i=0; i&lt;n; i++)</code> để nhập từng
+                                                        giá
+                                                        trị <code>arr[i]</code> từ bàn phím.</li>
+                                                </ul>
+                                            </li>
+                                            <li><strong>Xuất mảng:</strong>
+                                                <ul>
+                                                    <li>Dùng vòng lặp <code>for</code> (hoặc for-each) duyệt qua mảng.
+                                                    </li>
+                                                    <li>In từng phần tử <code>arr[i]</code> ra màn hình.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>// Hàm nhập
+public static void nhapMang(int[] a, Scanner sc) {
+    for (int i = 0; i < a.length; i++) {
+        System.out.print("a[" + i + "] = ");
+        a[i] = sc.nextInt();
+    }
+}
+
+// Hàm xuất
+public static void xuatMang(int[] a) {
+    for (int x : a) {
+        System.out.print(x + " ");
+    }
+    System.out.println();
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Bài 7.15 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 7.15:</strong> Viết hàm in mảng chuỗi String[].
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Hàm nhận vào mảng <code>String[] arr</code>.</li>
+                                            <li>Dùng vòng lặp <code>for</code> duyệt từ đầu đến cuối mảng.</li>
+                                            <li>In từng phần tử <code>arr[i]</code> ra màn hình.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static void printArray(String[] arr) {
+    for (int i = 0; i < arr.length; i++) {
+        System.out.println(arr[i]);
+    }
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Bài 3.6 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 3.6:</strong> Tính tổng các phần tử trong mảng.
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Khởi tạo biến <code>sum = 0</code>.</li>
+                                            <li>Dùng vòng lặp duyệt qua mảng.</li>
+                                            <li>Cộng dồn giá trị: <code>sum += arr[i]</code>.</li>
+                                            <li>Trả về (hoặc in) biến <code>sum</code>.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static int tinhTong(int[] arr) {
+    int sum = 0;
+    for (int x : arr) {
+        sum += x;
+    }
+    return sum;
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Bài 7.11 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 7.11:</strong> Sắp xếp mảng (Bubble Sort) - BẮT BUỘC HỌC.
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn (Bubble Sort):</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Dùng 2 vòng lặp lồng nhau:</li>
+                                            <li>Vòng 1: <code>i</code> chạy từ <code>0</code> đến <code>n-2</code>.</li>
+                                            <li>Vòng 2: <code>j</code> chạy từ <code>0</code> đến <code>n-i-2</code>.
+                                            </li>
+                                            <li>So sánh cặp phần tử kề nhau <code>a[j]</code> và <code>a[j+1]</code>.
+                                            </li>
+                                            <li>Nếu sai thứ tự (VD: giảm dần mà <code>a[j] &lt; a[j+1]</code>), thủ hiện
+                                                hoán đổi (swap) chúng.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static void bubbleSort(int[] a) {
+    int n = a.length;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            // Nếu muốn giảm dần thì đổi > thành <
+            if (a[j] > a[j + 1]) { 
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group" style="margin-top: 1rem;">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">3. Dạng Xử Lý Chuỗi</h4>
+                        <div class="group-items">
+
+                            <!-- Bài 5.28 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 5.28:</strong> Đếm số lần xuất hiện của ký tự (VD: ký tự 'a').
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Khởi tạo biến <code>count = 0</code>.</li>
+                                            <li>Dùng vòng lặp duyệt qua từng ký tự của chuỗi: <code>i</code> từ 0 đến
+                                                <code>length-1</code>.
+                                            </li>
+                                            <li>Lấy ký tự tại vị trí i: <code>char c = str.charAt(i)</code>.</li>
+                                            <li>Nếu <code>c == 'a'</code> thì tăng <code>count</code> lên 1.</li>
+                                            <li>Trả về <code>count</code>.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static int demKyTuA(String str) {
+    int count = 0;
+    for (int i = 0; i < str.length(); i++) {
+        if (str.charAt(i) == 'a') {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Bài 5.27 -->
+                            <div class="exercise-item" style="margin-bottom: 1rem;">
+                                <details>
+                                    <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                        <strong>Bài 5.27:</strong> Đếm số lượng nguyên âm (a, e, i, o, u).
+                                    </summary>
+                                    <div class="solution-guide"
+                                        style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                        <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                        <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                            <li>Tạo một chuỗi chứa các nguyên âm:
+                                                <code>String vowels = "aeiouAEIOU";</code>
+                                            </li>
+                                            <li>Duyệt qua từng ký tự của chuỗi đầu vào.</li>
+                                            <li>Kiểm tra xem ký tự đó có nằm trong chuỗi <code>vowels</code> không (dùng
+                                                <code>indexOf</code>).
+                                            </li>
+                                            <li>Nếu có, tăng biến đếm.</li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo
+                                            Code</button>
+                                        <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                            <pre><code>public static int demNguyenAm(String str) {
+    int count = 0;
+    String nguyenAm = "aeiouAEIOU";
+    for (int i = 0; i < str.length(); i++) {
+        // Kiểm tra xem ký tự hiện tại có nằm trong chuỗi nguyenAm không
+        if (nguyenAm.indexOf(str.charAt(i)) != -1) {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+
+                        <!-- Đếm từ -->
+                        <div class="exercise-item" style="margin-bottom: 1rem;">
+                            <details>
+                                <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                    <strong>Đếm từ:</strong> Đếm số từ trong chuỗi (Dùng split).
+                                </summary>
+                                <div class="solution-guide"
+                                    style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                    <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                    <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                        <li>Xử lý chuỗi rỗng: Nếu chuỗi <code>null</code> hoặc rỗng thì trả về 0.</li>
+                                        <li>Dùng hàm <code>trim()</code> để loại bỏ khoảng trắng thừa đầu cuối.</li>
+                                        <li>Dùng <code>split("\\s+")</code> để tách chuỗi dựa trên khoảng trắng.</li>
+                                        <li>Độ dài của mảng kết quả chính là số từ.</li>
+                                    </ul>
+                                    <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                    <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                        <pre><code>public static int demSoTu(String str) {
+    if (str == null || str.isEmpty()) return 0;
+    String[] words = str.trim().split("\\s+");
+    return words.length;
+}</code></pre>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-group" style="margin-top: 1rem;">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">4. Dạng Thao Tác Bit (Khó - Lấy điểm 9-10)
+                    </h4>
+                    <div class="group-items">
+
+                        <!-- Câu 8 - Đề 01 -->
+                        <div class="exercise-item" style="margin-bottom: 1rem;">
+                            <details>
+                                <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                    <strong>Đề 01:</strong> Hoán đổi 4 bit cao và 4 bit thấp (Byte).
+                                </summary>
+                                <div class="solution-guide"
+                                    style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                    <p style="margin-bottom: 0.5rem;"><strong>Hướng dẫn:</strong></p>
+                                    <ul style="margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                        <li><strong>Bước 1:</strong> Tách 4 bit cao bằng cách AND với <code>0xF0</code>
+                                            (11110000).</li>
+                                        <li><strong>Bước 2:</strong> Tách 4 bit thấp bằng cách AND với <code>0x0F</code>
+                                            (00001111).</li>
+                                        <li><strong>Bước 3:</strong> Dịch 4 bit cao sang phải 4 vị trí
+                                            (<code>>> 4</code>).</li>
+                                        <li><strong>Bước 4:</strong> Dịch 4 bit thấp sang trái 4 vị trí
+                                            (<code>&lt;&lt; 4</code>).</li>
+                                        <li><strong>Bước 5:</strong> Gộp kết quả lại bằng toán tử OR (<code>|</code>).
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                    <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                        <pre><code>public static byte hoanDoi4Bit(byte n) {
+    int high = (n & 0xF0) >> 4;
+    int low = (n & 0x0F) << 4;
+    return (byte) (high | low);
+}</code></pre>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <!-- Câu 8 - Đề 02 -->
+                        <div class="exercise-item" style="margin-bottom: 1rem;">
+                            <details>
+                                <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                    <strong>Đề 02:</strong> Hoán đổi bit chẵn và bit lẻ (Int).
+                                </summary>
+                                <div class="solution-guide"
+                                    style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                    <p style="margin-bottom: 0.5rem;"><strong>Logic:</strong> Tách bit lẻ
+                                        (<code>& 0xAAAA...</code>) dịch phải 1. Tách bit chẵn (<code>& 0x5555...</code>)
+                                        dịch trái 1. Rồi OR lại.</p>
+                                    <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                    <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                        <pre><code>public static int swapOddEven(int n) {
+    // 0xAAAAAAAA: mask bit lẻ (1010...)
+    // 0x55555555: mask bit chẵn (0101...)
+    return ((n & 0xAAAAAAAA) >>> 1) | ((n & 0x55555555) << 1);
+}</code></pre>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <!-- Câu 8 - Đề 03 -->
+                        <div class="exercise-item" style="margin-bottom: 1rem;">
+                            <details>
+                                <summary style="cursor: pointer; font-weight: 500; color: var(--text-color);">
+                                    <strong>Đề 03:</strong> Đảo ngược các bit (Byte).
+                                </summary>
+                                <div class="solution-guide"
+                                    style="margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
+                                    <p style="margin-bottom: 0.5rem;"><strong>Logic:</strong> Lấy từng bit của
+                                        <code>n</code>, đẩy vào <code>ketQua</code> (dịch trái <code>ketQua</code> rồi
+                                        cộng bit đó vào).
+                                    </p>
+                                    <button class="btn btn-sm btn-outline-primary reveal-btn">Tham khảo Code</button>
+                                    <div class="quiz-answer" style="display: none; margin-top: 0.5rem;">
+                                        <pre><code>public static byte reverseBits(byte n) {
+    int result = 0;
+    for (int i = 0; i < 8; i++) {
+        result <<= 1;      // Dịch kết quả sang trái
+        result |= (n & 1); // Cộng bit cuối của n vào
+        n >>= 1;           // Dịch n sang phải
+    }
+    return (byte) result;
+}</code></pre>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </section>
+
+        </section>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

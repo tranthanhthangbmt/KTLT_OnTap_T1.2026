@@ -1,0 +1,119 @@
+﻿PHẦN 1: GHI NHỚ LOGIC (2.0 ĐIỂM)
+1. Lỗi “Biến chưa khởi tạo” (Lỗi biên dịch)
+• Sai: int n; System.out.println(n); (Biến n chưa có giá trị -> Lỗi).
+• Đúng: int n = 0; System.out.println(n); (Phải gán giá trị mặc định).
+2. Break vs Continue
+• break;: Thoát khỏi vòng lặp NGAY LẬP TỨC.
+• continue;: Bỏ qua đoạn code bên dưới, nhảy sang LẦN LẶP TIẾP THEO (i++).
+3. Truyền Tham Trị (Pass-by-Value)
+• Nếu gọi hàm swap(a, b): Giá trị của biến a, b trong main KHÔNG BAO GIỜ THAY ĐỔI. Hàm chỉ đổi giá trị trên bản sao.
+4. Tiền tố (++x) và Hậu tố (x++)
+• y = (++x > 5): Tăng x lên 1 TRƯỚC, rồi mới so sánh.
+• y = (x++ > 5): So sánh x với 5 TRƯỚC (lấy giá trị cũ), so sánh xong mới tăng x.
+
+PHẦN 2: KHO CODE MẪU (BẮT BUỘC)
+1. DẠNG CƠ BẢN (Câu 5 - 2.0đ)
+Tìm MAX (Lớn nhất) trong 3 số:
+public static int timMax(int a, int b, int c) {
+    int max = a;       // Giả sử a là max
+    if (b > max) max = b; // Nếu b lớn hơn, cập nhật max
+    if (c > max) max = c; // Nếu c lớn hơn, cập nhật max
+    return max;
+}
+(Nếu tìm MIN thì đổi dấu > thành < và tên biến thành min)
+Tính tổng số CHẴN từ 0 đến n:
+public static int tinhTongChan(int n) {
+    int tong = 0;
+    for (int i = 0; i <= n; i++) {
+        if (i % 2 == 0) { // Kiểm tra số chẵn
+            tong += i;
+        }
+    }
+    return tong;
+}
+2. DẠNG MẢNG 1 CHIỀU (Câu 6 - 2.0đ - QUAN TRỌNG NHẤT)
+Lưu ý: Phải thuộc lòng thuật toán sắp xếp, không dùng Arrays.sort().
+Nhập mảng từ bàn phím:
+import java.util.Scanner; // Đừng quên dòng này ở đầu file
+
+public static void nhapMang(int[] a, int n) {
+    Scanner sc = new Scanner(System.in);
+    for (int i = 0; i < n; i++) {
+        System.out.print("a[" + i + "] = ");
+        a[i] = sc.nextInt();
+    }
+}
+Xuất mảng:
+public static void xuatMang(int[] a, int n) {
+    for (int i = 0; i < n; i++) {
+        System.out.print(a[i] + " "); // In trên 1 dòng
+    }
+    System.out.println(); // Xuống dòng khi in xong
+}
+Sắp xếp TĂNG DẦN (Bubble Sort):
+public static void sapXepTang(int[] a, int n) {
+    // Vòng lặp 2 cấp
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            // Nếu số trước LỚN HƠN số sau -> Hoán đổi
+            if (a[i] > a[j]) { 
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+(Nếu sắp xếp GIẢM DẦN: Đổi dấu > thành < ở dòng if (a[i] < a[j]))
+
+3. DẠNG XỬ LÝ CHUỖI (Câu 7 - 2.0đ)
+Đếm ký tự ‘a’ trong chuỗi:
+public static int demKyTuA(String str) {
+    int dem = 0;
+    for (int i = 0; i < str.length(); i++) { // Lưu ý length() có ngoặc
+        if (str.charAt(i) == 'a') {
+            dem++;
+        }
+    }
+    return dem;
+}
+Thay thế ký tự ‘a’ bằng ‘x’ (Tạo chuỗi mới):
+public static String thayThe(String str) {
+    String moi = ""; // Chuỗi kết quả
+    for (int i = 0; i < str.length(); i++) {
+        char c = str.charAt(i);
+        if (c == 'a') {
+            moi += 'x'; // Nếu là a thì cộng x
+        } else {
+            moi += c;   // Không phải thì cộng ký tự cũ
+        }
+    }
+    return moi;
+}
+
+4. DẠNG THAO TÁC BIT (Câu 8 - Câu điểm 10)
+Dạng 1: Hoán đổi 4 bit cao và thấp (Byte) Mẹo nhớ: Mặt nạ F0 (cao) và 0F (thấp).
+public static int swapHilo(int n) { // n là byte
+    int cao = (n & 0xF0) >> 4; // Lấy cao dịch xuống phải
+    int thap = (n & 0x0F) << 4; // Lấy thấp dịch lên trái
+    return cao | thap;          // Gộp lại bằng OR (|)
+}
+Dạng 2: Hoán đổi bit Chẵn và Lẻ (Int) Mẹo nhớ: Mặt nạ AA (lẻ - 1010) và 55 (chẵn - 0101).
+public static int swapOddEven(int n) {
+    int le   = n & 0xAAAAAAAA; 
+    int chan = n & 0x55555555;
+    return (le >> 1) | (chan << 1); // Lẻ sang phải, Chẵn sang trái
+}
+Dạng 3: Đảo ngược các bit (Byte)
+public static int daoNguocBit(byte n) {
+    int kq = 0;
+    for (int i = 0; i < 8; i++) {
+        kq = kq << 1;      // Tạo chỗ trống
+        int bitCuoi = n & 1; // Lấy bit cuối của n
+        kq = kq | bitCuoi; // Gán vào kq
+        n = (byte)(n >> 1); // Bỏ bit cuối của n
+    }
+    return kq;
+}
+
+CHÚC CÁC BẠN THI TỐT - HÃY VIẾT CODE CẨN THẬN DẤU ; VÀ { }

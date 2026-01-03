@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi 02 - KTLT Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="../index.html" class="logo">KTLT Review</a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Trang chủ</a>
+                <a href="structure.html" class="nav-link">Cấu trúc & Trọng số</a>
+                <a href="strategy.html" class="nav-link">Chiến lược</a>
+                <a href="exam1.html" class="nav-link">Đề 01</a>
+                <a href="exam2.html" class="nav-link active">Đề 02</a>
+                <a href="exam3.html" class="nav-link">Đề 03</a>
+                <a href="practice.html" class="nav-link">Luyện tập sâu</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="padding: 2rem 0; text-align: left;">
+            <h1>Đề Thi Mẫu Số 02</h1>
+            <p>Dạng bài tập trung vào vòng lặp continue, sắp xếp tăng dần và hoán đổi bit chẵn/lẻ.</p>
+        </section>
+
+        <section class="pdf-container">
+            <iframe src="../HuongDan/DETHI_KTLT_Đề02.pdf"></iframe>
+        </section>
+
+        <section>
+            <h2 class="mb-4">Lời Giải Tham Khảo Chi Tiết</h2>
+
+            <!-- Phần I -->
+            <h3 style="color: var(--primary-color); margin-top: 2rem;">Phần I. Logic & Đọc hiểu (2.0đ)</h3>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 1: Lỗi biến chưa khởi tạo (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Lỗi:</strong> Đoạn chương trình trên có lỗi khi biên dịch.</p>
+                    <p><strong>Giải thích:</strong> Biến <code>n</code> là một biến cục bộ (local variable) đã được khai
+                        báo nhưng chưa được khởi tạo giá trị (uninitialized). Java không cho phép sử dụng một biến cục
+                        bộ khi nó chưa được gán giá trị.</p>
+                    <p><strong>Sửa lỗi:</strong></p>
+                    <pre><code>int n = 0; // Gán một giá trị mặc định, ví dụ 0
+System.out.print(n);</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 2: Vòng lặp (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>10 20 30 40 50</code></p>
+                    <p><strong>Giải thích:</strong></p>
+                    <ol>
+                        <li>Vòng lặp <code>for</code> chạy với biến <code>i</code> bắt đầu từ 0.</li>
+                        <li>Khi <code>i = 0, 1, 2, 3, 4</code>, điều kiện <code>if(i > 4)</code> là sai (false). Lệnh
+                            <code>System.out.print</code> được thực thi, in ra giá trị <code>arr[i]</code>.</li>
+                        <li>Khi <code>i = 5</code>, điều kiện <code>if(i > 4)</code> là đúng (true). Lệnh
+                            <code>break</code> được thực thi, khiến vòng lặp kết thúc ngay lập tức.</li>
+                        <li>Do đó, chương trình chỉ in ra 5 phần tử đầu tiên (từ chỉ số 0 đến 4).</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 3: Truyền tham trị (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>a=5, b=10</code></p>
+                    <p><strong>Giải thích:</strong> Giá trị của <code>a</code> và <code>b</code> KHÔNG đổi cho nhau. Lý
+                        do là trong Java, các kiểu dữ liệu nguyên thủy (như <code>int</code>) được truyền vào hàm theo
+                        cơ chế truyền tham trị (pass-by-value).</p>
+                    <ul>
+                        <li>Khi gọi <code>swapNumbers(a, b)</code>, Java tạo ra hai bản sao (copy) của giá trị
+                            <code>a</code> (là 5) và <code>b</code> (là 10) rồi gán cho hai biến cục bộ <code>x</code>
+                            và <code>y</code> bên trong hàm <code>swapNumbers</code>.</li>
+                        <li>Mọi thao tác hoán đổi <code>x = y;</code> và <code>y = temp;</code> chỉ diễn ra trên hai bản
+                            sao này.</li>
+                        <li>Các biến <code>a</code> và <code>b</code> gốc trong hàm <code>main</code> hoàn toàn không bị
+                            ảnh hưởng.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 4: Toán tử tăng trước (++x) (0.5đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Kết quả:</strong> <code>y = 5</code></p>
+                    <p><strong>Giải thích:</strong></p>
+                    <ol>
+                        <li>Biểu thức điều kiện là <code>(++x > 10)</code>.</li>
+                        <li><code>++x</code> là toán tử tăng trước (pre-increment). Nghĩa là Java sẽ tăng giá trị của
+                            <code>x</code> lên 1 (thành 11) trước, sau đó mới dùng giá trị mới để so sánh.</li>
+                        <li>Phép so sánh được thực hiện là <code>11 > 10</code>.</li>
+                        <li><code>11 > 10</code> là đúng (true).</li>
+                        <li>Vì biểu thức điều kiện là đúng, toán tử ba ngôi sẽ trả về giá trị trước dấu hai chấm (:),
+                            tức là 5.</li>
+                    </ol>
+                    <p>Sau khi chạy, <code>y = 5</code> và <code>x = 11</code>.</p>
+                </div>
+            </div>
+
+            <!-- Phần II -->
+            <h3 style="color: var(--success-color); margin-top: 2rem;">Phần II. Viết chương trình (8.0đ)</h3>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 5: Tìm Min/Max (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static int timMax(int a, int b, int c) {
+    int max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+    return max;
+}
+// Nếu đề yêu cầu tìm Min thì đổi dấu > thành < </code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 6: Xử lý Mảng & Sắp xếp Tăng dần (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <p><strong>Các hàm nhập/xuất:</strong> Giống Đề 01.</p>
+                    <p><strong>c) Sắp xếp Tăng dần (Bubble Sort):</strong></p>
+                    <pre><code>public static void sapXepTangDan(int[] a) {
+    int n = a.length;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            // Đổi dấu so sánh thành > (đứng trước lớn hơn đứng sau thì đổi)
+            if (a[j] > a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 7: Thay thế ký tự (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static String thayTheKyTu(String str) {
+    String ketQua = "";
+    for (int i = 0; i < str.length(); i++) {
+        char kyTu = str.charAt(i);
+        if (kyTu == 'a') {
+            ketQua += 'x';
+        } else {
+            ketQua += kyTu;
+        }
+    }
+    return ketQua;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="solution-block">
+                <div class="solution-header">
+                    <h4>Câu 8: Hoán đổi bit Chẵn/Lẻ (2.0đ)</h4>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="solution-content">
+                    <pre><code>public static int swapOddEvenBits(int n) {
+    // 1. Tách bit LẺ (vị trí 1, 3,...) dùng mặt nạ 0xAAAAAAAA (1010...)
+    int oddBits = n & 0xAAAAAAAA;
+    
+    // 2. Tách bit CHẴN (vị trí 0, 2,...) dùng mặt nạ 0x55555555 (0101...)
+    int evenBits = n & 0x55555555;
+    
+    // 3. Dịch bit lẻ sang phải, bit chẵn sang trái rồi gộp
+    return (oddBits >> 1) | (evenBits << 1);
+}</code></pre>
+                </div>
+            </div>
+
+        </section>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

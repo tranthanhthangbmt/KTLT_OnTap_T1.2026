@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cấu Trúc Đề Thi - KTLT Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="../index.html" class="logo">KTLT Review</a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Trang chủ</a>
+                <a href="structure.html" class="nav-link active">Cấu trúc & Trọng số</a>
+                <a href="strategy.html" class="nav-link">Chiến lược</a>
+                <a href="exam1.html" class="nav-link">Đề 01</a>
+                <a href="exam2.html" class="nav-link">Đề 02</a>
+                <a href="exam3.html" class="nav-link">Đề 03</a>
+                <a href="practice.html" class="nav-link">Luyện tập sâu</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="padding: 2rem 0; text-align: left;">
+            <h1>Cấu Trúc Đề Thi & Trọng Số</h1>
+            <p>Hiểu rõ luật chơi để chiến thắng. 80% điểm số nằm ở phần Viết chương trình.</p>
+        </section>
+
+        <div class="grid" style="grid-template-columns: 1fr;">
+            <div class="card">
+                <h2>I. Phân Tích Tổng Quan</h2>
+                <p>Tất cả các đề thi đều tuân theo cấu trúc điểm rất rõ ràng:</p>
+                <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <div
+                        style="flex: 1; background: rgba(37, 99, 235, 0.1); padding: 1.5rem; border-radius: 0.5rem; border: 1px solid var(--primary-color);">
+                        <h3 style="color: var(--primary-color);">Phần I: Logic & Đọc hiểu</h3>
+                        <p style="font-size: 2rem; font-weight: 800; margin: 0.5rem 0;">2.0 Điểm</p>
+                        <ul style="list-style-position: inside; color: var(--text-color);">
+                            <li><strong>Số lượng:</strong> 4 Câu (Câu 1 - 4)</li>
+                            <li><strong>Điểm số:</strong> 0.5 điểm/câu</li>
+                            <li><strong>Mục tiêu:</strong> Kiểm tra khả năng phát hiện lỗi (biến chưa khởi tạo) và hiểu
+                                luồng chương trình (break/continue, toán tử).</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="flex: 1; background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 0.5rem; border: 1px solid var(--success-color);">
+                        <h3 style="color: var(--success-color);">Phần II: Viết Chương Trình</h3>
+                        <p style="font-size: 2rem; font-weight: 800; margin: 0.5rem 0;">8.0 Điểm</p>
+                        <ul style="list-style-position: inside; color: var(--text-color);">
+                            <li><strong>Số lượng:</strong> 4 Câu (Câu 5 - 8)</li>
+                            <li><strong>Điểm số:</strong> 2.0 điểm/câu</li>
+                            <li><strong>Mục tiêu:</strong> Viết hàm, xử lý mảng, chuỗi và thao tác bit. Đây là phần
+                                quyết định điểm số của bạn.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>II. Chi Tiết Các Dạng Bài</h2>
+
+                <div class="solution-block">
+                    <div class="solution-header" style="background: none;">
+                        <h3>1. Hàm Cơ Bản (Câu 5) - 2.0đ</h3>
+                    </div>
+                    <div class="solution-content show">
+                        <p>Viết các hàm tính toán đơn giản. Thường gặp:</p>
+                        <ul>
+                            <li>Tìm Max/Min trong 3 số.</li>
+                            <li>Tính tổng các số (chẵn/lẻ) từ 0 đến n.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-block">
+                    <div class="solution-header" style="background: none;">
+                        <h3>2. Mảng 1 Chiều (Câu 6) - 2.0đ</h3>
+                    </div>
+                    <div class="solution-content show">
+                        <p>Yêu cầu viết trọn vẹn 3 hàm:</p>
+                        <ul>
+                            <li>a) Hàm nhập mảng (Scanner hoặc Random).</li>
+                            <li>b) Hàm xuất mảng.</li>
+                            <li>c) Hàm xử lý chính: <strong>Sắp xếp</strong> (Tăng/Giảm dần) hoặc Tính tổng.</li>
+                        </ul>
+                        <p style="color: var(--error-color); margin-top: 0.5rem;"><strong>Lưu ý:</strong> Sắp xếp thường
+                            yêu cầu KHÔNG dùng hàm có sẵn (phải dùng Bubble Sort).</p>
+                    </div>
+                </div>
+
+                <div class="solution-block">
+                    <div class="solution-header" style="background: none;">
+                        <h3>3. Xử Lý Chuỗi (Câu 7) - 2.0đ</h3>
+                    </div>
+                    <div class="solution-content show">
+                        <p>Thao tác duyệt chuỗi và kiểm tra ký tự:</p>
+                        <ul>
+                            <li>Đếm số lần xuất hiện ký tự (ví dụ 'a').</li>
+                            <li>Thay thế ký tự (ví dụ thay 'a' thành 'x').</li>
+                            <li>Đếm số từ trong chuỗi.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-block">
+                    <div class="solution-header" style="background: none;">
+                        <h3>4. Thao Tác Bit (Câu 8) - 2.0đ</h3>
+                    </div>
+                    <div class="solution-content show">
+                        <p>Câu hỏi phân loại để lấy điểm 9-10. Yêu cầu hiểu về biểu diễn nhị phân và toán tử Bitwise (&,
+                            |, <<,>>).</p>
+                        <ul>
+                            <li>Hoán đổi 4 bit cao và 4 bit thấp (byte).</li>
+                            <li>Hoán đổi bit chẵn và lẻ (int).</li>
+                            <li>Đảo ngược thứ tự các bit.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KTLT Review - Tài liệu ôn tập nội bộ.</p>
+        </div>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

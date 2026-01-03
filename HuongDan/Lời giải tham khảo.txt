@@ -1,0 +1,1046 @@
+﻿ĐÁP ÁN CHUẨN ĐẦU RA
+I. Chuẩn đầu ra 1: Có khả năng phát hiện lỗi và sửa lỗi chương trình.
+Câu 1 (0.5 điểm)
+Đề bài: Hãy cho biết kết quả thực hiện đoạn chương trình sau có lỗi không? Giải thích và sửa lỗi?
+int n;
+System.out.print(n);
+Lời giải:
+• Lỗi: Đoạn chương trình trên có lỗi khi biên dịch.
+• Giải thích: Biến n là một biến cục bộ (local variable) đã được khai báo nhưng chưa được khởi tạo giá trị (uninitialized). Java không cho phép sử dụng (trong trường hợp này là System.out.print(n)) một biến cục bộ khi nó chưa được gán giá trị ban đầu.
+• Sửa lỗi: Cần gán một giá trị cho biến n trước khi in ra.
+  int n = 0; // Hoặc gán một giá trị bất kỳ
+System.out.print(n);
+Câu 2 (0.5 điểm)
+Đề bài: Hãy cho biết kết quả thực hiện đoạn chương trình sau? Giải thích? (Lưu ý: Đã sửa lại các lỗi cú pháp nhỏ trong đề bài gốc như $nt~i và System.out.print $(...)$ để chương trình có thể chạy)
+int n = 10;
+int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+
+for(int i = 0; i < n; i++) {
+    if(i > 4) {
+        break;
+    }
+    System.out.print(arr[i] + " ");
+}
+Lời giải:
+• Kết quả:
+  10 20 30 40 50 
+
+
+• Giải thích:
+1. Vòng lặp for chạy với biến i bắt đầu từ 0.
+2. Khi i = 0, 1, 2, 3, 4, điều kiện i > 4 là sai (false). Lệnh break không được thực thi. Chương trình in ra arr[i].
+3. Khi i = 5, điều kiện i > 4 là đúng (true). Lệnh break được thực thi, khiến vòng lặp kết thúc ngay lập tức.
+4. Do đó, chương trình chỉ in ra các phần tử tại chỉ số 0, 1, 2, 3, và 4.
+Câu 3 (0.5 điểm)
+Đề bài: Hãy cho biết kết quả gọi hàm swapNumbers, giá trị biến a và biến b có đổi cho nhau không? Giải thích?
+public class HoanDoi {
+    public static void main(String[] args) {
+        int a = 5, b = 10;
+        swapNumbers(a, b);
+        System.out.println("a=" + a + " b=" + b);
+    }
+
+    public static void swapNumbers(int x, int y) {
+        int temp = x; // tao biến trung gian
+        x = y;
+        y = temp;
+    }
+}
+Lời giải:
+• Kết quả:
+  a=5 b=10
+• Giải thích: Giá trị của a và b KHÔNG hoán đổi cho nhau. Lý do là trong Java, các kiểu dữ liệu nguyên thủy (như int) được truyền vào hàm theo cơ chế truyền tham trị (pass-by-value). Khi gọi swapNumbers(a, b), Java tạo ra hai bản sao (copy) của giá trị a và b (tức là 5 và 10) rồi gán cho hai biến cục bộ x và y bên trong hàm. Mọi thao tác hoán đổi trong hàm swapNumbers chỉ diễn ra trên hai bản sao x và y này. Các biến a và b gốc trong hàm main hoàn toàn không bị ảnh hưởng.
+
+
+Câu 4 (0.5 điểm)
+Đề bài: Cho đoạn mã như bên dưới. Hãy xác định giá trị của biến y? Giải thích?
+int x = 10;
+int y = (x++ > 10) ? 5 : 10;
+System.out.print(y);
+Lời giải:
+• Giá trị của y: y có giá trị là 10.
+• Giải thích:
+1. Biểu thức điều kiện là x++ > 10.
+2. x++ là toán tử tăng sau (post-increment). Nghĩa là Java sẽ sử dụng giá trị hiện tại của x (là 10) để thực hiện phép so sánh, sau đó mới tăng giá trị của x lên 11.
+3. Vì vậy, phép so sánh được thực hiện là 10 > 10.
+4. 10 > 10 là sai (false).
+5. Vì biểu thức điều kiện là sai, toán tử ba ngôi (ternary operator) sẽ trả về giá trị sau dấu hai chấm (:), tức là 10.
+6. Biến y được gán giá trị 10. (Sau khi dòng lệnh này kết thúc, x sẽ có giá trị là 11, nhưng y là 10).
+
+II. Chuẩn đầu ra 2: Vận dụng được thuật toán cơ bản và cấu trúc dữ liệu để giải quyết bài toán cụ thể.
+Câu 1 (2.0 điểm)
+Đề bài: Xây dựng hàm tìm giá trị lớn nhất trong 3 số nguyên cho trước.
+Lời giải:
+public class TimMax {
+
+    /**
+     * Hàm tìm giá trị lớn nhất trong 3 số nguyên.
+     * @param a Số nguyên thứ nhất
+     * @param b Số nguyên thứ hai
+     * @param c Số nguyên thứ ba
+     * @return Giá trị lớn nhất trong 3 số
+     */
+    public static int timMax(int a, int b, int c) {
+        // Giả sử a là lớn nhất ban đầu
+        int max = a;
+        
+        // So sánh max với b
+        if (b > max) {
+            max = b;
+        }
+        
+        // So sánh max với c
+        if (c > max) {
+            max = c;
+        }
+        
+        return max;
+    }
+
+    // Hàm main để kiểm thử
+    public static void main(String[] args) {
+        System.out.println("Max của (5, 10, 3) là: " + timMax(5, 10, 3));
+        System.out.println("Max của (20, 15, 10) là: " + timMax(20, 15, 10));
+        System.out.println("Max của (7, 7, 9) là: " + timMax(7, 7, 9));
+    }
+}
+Câu 2 (2.0 điểm)
+Đề bài: Cho mảng số nguyên a có n phần tử. Viết chương trình thực hiện các thao tác trên mảng a như sau:
+a) (0.5 điểm) Viết hàm nhập giá trị cho từng phần tử mảng a.
+b) (0.5 điểm) Viết hàm xuất các phần tử trong mảng a.
+c) (1.0 điểm) Sắp xếp mảng a theo thứ tự giảm dần và hiển thị kết quả sau khi sắp xếp (không sử dụng hàm sắp xếp có sẵn trong java).
+Lời giải:
+import java.util.Scanner;
+
+public class XuLyMang {
+
+    // (a) Hàm nhập mảng
+    public static void nhapMang(int[] a, Scanner sc) {
+        System.out.println("Bắt đầu nhập mảng:");
+        for (int i = 0; i < a.length; i++) {
+            System.out.print("a[" + i + "] = ");
+            a[i] = sc.nextInt();
+        }
+    }
+
+    // (b) Hàm xuất mảng
+    public static void xuatMang(int[] a) {
+        for (int i = 0; i < a.length; i++) {
+            System.out.print(a[i] + " ");
+        }
+        System.out.println(); // Xuống dòng cho đẹp
+    }
+
+    // (c) Hàm sắp xếp giảm dần (Sử dụng thuật toán Bubble Sort)
+    public static void sapXepGiamDan(int[] a) {
+        int n = a.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                // Nếu phần tử đứng trước nhỏ hơn phần tử đứng sau -> hoán đổi
+                if (a[j] < a[j + 1]) {
+                    int temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    // Hàm main để chạy chương trình
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Nhập số phần tử của mảng (n): ");
+        int n = sc.nextInt();
+        
+        // Khởi tạo mảng
+        int[] a = new int[n];
+        
+        // (a) Gọi hàm nhập
+        nhapMang(a, sc);
+        
+        // (b) Gọi hàm xuất mảng vừa nhập
+        System.out.print("Mảng vừa nhập là: ");
+        xuatMang(a);
+        
+        // (c) Gọi hàm sắp xếp
+        sapXepGiamDan(a);
+        
+        // Hiển thị kết quả sau khi sắp xếp
+        System.out.print("Mảng sau khi sắp xếp giảm dần: ");
+        xuatMang(a);
+        
+        sc.close();
+    }
+}
+
+III. Chuẩn đầu ra 3: Có tư duy sáng tạo để xây dựng thuật toán và cài đặt chương trình.
+Câu 1 (2.0 điểm)
+Đề bài: Viết hàm đếm số lần xuất hiện ký tự ‘a’ trong chuỗi cho trước.
+Lời giải:
+public class DemKyTu {
+
+    /**
+     * Hàm đếm số lần xuất hiện của ký tự 'a' trong một chuỗi.
+     * @param str Chuỗi đầu vào
+     * @return Số lần 'a' xuất hiện
+     */
+    public static int demKyTuA(String str) {
+        int count = 0;
+        
+        // Kiểm tra nếu chuỗi là null hoặc rỗng
+        if (str == null || str.isEmpty()) {
+            return 0;
+        }
+        
+        // Duyệt qua từng ký tự của chuỗi
+        for (int i = 0; i < str.length(); i++) {
+            // Nếu ký tự tại vị trí i là 'a'
+            if (str.charAt(i) == 'a') {
+                count++;
+            }
+        }
+        
+        return count;
+    }
+
+    // Hàm main để kiểm thử
+    public static void main(String[] args) {
+        String s1 = "java programming";
+        String s2 = "Đại học Đông Á"; // Chuỗi này không có 'a'
+        String s3 = "banana";
+        
+        System.out.println("Chuỗi '" + s1 + "' có " + demKyTuA(s1) + " ký tự 'a'");
+        System.out.println("Chuỗi '" + s2 + "' có " + demKyTuA(s2) + " ký tự 'a'");
+        System.out.println("Chuỗi '" + s3 + "' có " + demKyTuA(s3) + " ký tự 'a'");
+    }
+}
+
+
+Câu 2 (2.0 điểm)
+Đề bài: Viết chương trình hoán đổi 4 bit cao và 4 bit thấp của một số n kiểu byte. Ví dụ: byte n = 22, biểu diễn nhị phân: 00010110.
+• 4 bit cao: 0001
+• 4 bit thấp: 0110 Sau khi hoán đổi: 01100001, giá trị bằng 97.
+Lời giải: Chúng ta sẽ sử dụng các toán tử bitwise (&, |, <<, >>) để giải bài này.
+public class HoanDoiBit {
+
+    /**
+     * Hàm hoán đổi 4 bit cao và 4 bit thấp của một số byte.
+     * @param n Số byte ban đầu
+     * @return Số byte sau khi đã hoán đổi
+     */
+    public static byte hoanDoi4Bit(byte n) {
+        // 1. Tách 4 bit cao:
+        //    n = 00010110
+        // 0xF0 = 11110000
+        //  & -> 00010000 
+        // (Chúng ta cần & 0xFF để đảm bảo n được xử lý như số nguyên không dấu 8-bit
+        // khi các phép dịch bit được thực hiện trên kiểu int)
+        int highBits = (n & 0xF0); 
+
+        // 2. Tách 4 bit thấp:
+        //    n = 00010110
+        // 0x0F = 00001111
+        //  & -> 00000110
+        int lowBits = (n & 0x0F);
+
+        // 3. Dịch 4 bit cao sang phải 4 vị trí (để thành 4 bit thấp mới)
+        // 00010000 >> 4 = 00000001
+        int newLow = highBits >> 4;
+        
+        // 4. Dịch 4 bit thấp sang trái 4 vị trí (để thành 4 bit cao mới)
+        // 00000110 << 4 = 01100000
+        int newHigh = lowBits << 4;
+
+        // 5. Kết hợp 2 phần lại bằng toán tử OR
+        // 01100000 | 00000001 = 01100001 (là 97)
+        // Ép kiểu kết quả về byte
+        return (byte) (newHigh | newLow);
+    }
+
+    // Hàm main để chạy chương trình
+    public static void main(String[] args) {
+        byte n = 22;
+        
+        // In ra dạng nhị phân 8-bit của số 22
+        String binaryString = String.format("%8s", Integer.toBinaryString(n & 0xFF)).replace(' ', '0');
+        System.out.println("Số ban đầu: " + n + " (Nhị phân: " + binaryString + ")");
+
+        // Gọi hàm hoán đổi
+        byte ketQua = hoanDoi4Bit(n);
+        
+        // In ra dạng nhị phân 8-bit của kết quả
+        String resultBinaryString = String.format("%8s", Integer.toBinaryString(ketQua & 0xFF)).replace(' ', '0');
+        System.out.println("Số sau khi hoán đổi: " + ketQua + " (Nhị phân: " + resultBinaryString + ")");
+    }
+}
+ĐỀ 01
+Phần I. LOGIC VÀ ĐỌC HIỂU MÃ NGUỒN
+Câu 1 (0.5 điểm)
+Đề bài: Hãy cho biết kết quả thực hiện đoạn chương trình sau có lỗi không? Giải thích và sửa lỗi?
+int n; 
+System.out.print(n); 
+Lời giải:
+• Lỗi: Đoạn chương trình trên có lỗi khi biên dịch.
+• Giải thích: Biến n là một biến cục bộ (local variable) đã được khai báo nhưng chưa được khởi tạo giá trị (uninitialized). Java không cho phép sử dụng (trong trường hợp này là System.out.print(n) ) một biến cục bộ khi nó chưa được gán giá trị ban đầu.
+• Sửa lỗi: Cần gán một giá trị cho biến n trước khi in ra.
+  int n = 0; // Hoặc gán một giá trị bất kỳ
+System.out.print(n);
+Câu 2 (0.5 điểm)
+Đề bài: Hãy cho biết kết quả thực hiện đoạn chương trình sau? Giải thích? (Lưu ý: Giả định System.out.print $(arr[i]+"")$ là System.out.print(arr[i] + " "); để có đầu ra rõ ràng)
+int n = 10; [cite: 43]
+int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100}; [cite: 44]
+for(int i = 0; i < n; i++) { [cite: 45]
+    if(i > 4) { [cite: 46]
+        break; [cite: 47]
+    }
+    System.out.print(arr[i] + " "); [cite: 49]
+} [cite: 50]
+Lời giải:
+• Kết quả:
+  10 20 30 40 50 
+• Giải thích:
+1. Vòng lặp for chạy với biến i bắt đầu từ 0.
+2. Khi i = 0, 1, 2, 3, 4, điều kiện i > 4 là sai (false). Lệnh break không được thực thi. Chương trình in ra arr[i].
+3. Khi i = 5, điều kiện i > 4 là đúng (true). Lệnh break được thực thi, khiến vòng lặp kết thúc ngay lập tức.
+4. Do đó, chương trình chỉ in ra các phần tử tại chỉ số 0, 1, 2, 3, và 4.
+Câu 3 (0.5 điểm)
+Đề bài: Hãy cho biết kết quả gọi hàm swapNumbers, giá trị biến a và biến b có đổi cho nhau không? Giải thích?
+public class HoanDoi { 
+    public static void main(String[] args) { 
+    } 
+    int a = 5, b = 10; 
+    swapNumbers(a, b); 
+    System.out.println("a=" + a + " b=" + b); 
+    public static void swapNumbers(int x, int y) { 
+        int temp = x; // tạo biến trung gian 
+        x = y; 
+        y = temp; 
+    } 
+} 
+Lời giải:
+• Lưu ý về mã đề bài: Đoạn mã trong đề bài có lỗi cú pháp nghiêm trọng. Các lệnh int a = 5, b = 10; , swapNumbers(a, b); , và System.out.println(...) được đặt trực tiếp bên trong class HoanDoi , chứ không nằm trong hàm main. Mã này sẽ không biên dịch được.
+• Giải quyết theo ý định của đề: Giả sử ý đồ của đề bài là đặt các lệnh này bên trong hàm main như sau:
+  public static void main(String[] args) {
+    int a = 5, b = 10;
+    swapNumbers(a, b);
+    System.out.println("a=" + a + " b=" + b);
+}
+• Kết quả (dựa trên mã đã sửa):
+  a=5 b=10
+• Giải thích: Giá trị của a và b KHÔNG hoán đổi cho nhau. Lý do là trong Java, các kiểu dữ liệu nguyên thủy (như int) được truyền vào hàm theo cơ chế truyền tham trị (pass-by-value). Khi gọi swapNumbers(a, b) , Java tạo ra hai bản sao (copy) của giá trị a và b rồi gán cho hai biến cục bộ x và y. Mọi thao tác hoán đổi chỉ diễn ra trên hai bản sao x và y này. Các biến a và b gốc trong hàm main hoàn toàn không bị ảnh hưởng.
+Câu 4 (0.5 điểm)
+Đề bài: Cho đoạn mã như bên dưới. Hãy xác định giá trị của biến y? Giải thích?
+int x = 10 
+int y = (x++ > 10) ? 5 : 10; 
+System.out.print(y); 
+Lời giải:
+• Lưu ý về mã đề bài: Dòng int x = 10 bị thiếu dấu chấm phẩy (;) cuối lệnh. Giả sử mã được sửa đúng là int x = 10;.
+• Giá trị của y: y có giá trị là 10.
+• Giải thích:
+1. Biểu thức điều kiện là x++ > 10.
+2. x++ là toán tử tăng sau (post-increment). Nghĩa là Java sẽ sử dụng giá trị hiện tại của x (là 10) để thực hiện phép so sánh, sau đó mới tăng giá trị của x lên 11.
+3. Vì vậy, phép so sánh được thực hiện là 10 > 10.
+4. 10 > 10 là sai (false).
+5. Vì biểu thức điều kiện là sai, toán tử ba ngôi (ternary operator) sẽ trả về giá trị sau dấu hai chấm (:), tức là 10.
+6. Biến y được gán giá trị 10.
+
+Phần II. VIẾT CHƯƠNG TRÌNH
+Câu 5 (2.0 điểm)
+Đề bài: Xây dựng hàm tìm giá trị lớn nhất trong 3 số nguyên cho trước.
+Lời giải:
+public class TimMax {
+
+    /**
+     * Hàm tìm giá trị lớn nhất trong 3 số nguyên.
+     * @param a Số nguyên thứ nhất
+     * @param b Số nguyên thứ hai
+     * @param c Số nguyên thứ ba
+     * @return Giá trị lớn nhất trong 3 số
+     */
+    public static int timMax(int a, int b, int c) {
+        // Giả sử a là lớn nhất ban đầu
+        int max = a;
+        
+        // So sánh max với b
+        if (b > max) {
+            max = b;
+        }
+        
+        // So sánh max với c
+        if (c > max) {
+            max = c;
+        }
+        
+        return max;
+    }
+
+    // Hàm main để kiểm thử
+    public static void main(String[] args) {
+        System.out.println("Max của (5, 10, 3) là: " + timMax(5, 10, 3));
+        System.out.println("Max của (20, 15, 10) là: " + timMax(20, 15, 10));
+        System.out.println("Max của (7, 7, 9) là: " + timMax(7, 7, 9));
+    }
+}
+Câu 6 (2.0 điểm)
+Đề bài: Cho mảng số nguyên a có n phần tử. Viết chương trình thực hiện các thao tác trên mảng a như sau:
+a) (0.5 điểm) Viết hàm nhập giá trị cho từng phần tử mảng a.
+b) (0.5 điểm) Viết hàm xuất các phần tử trong mảng a.
+c) (1.0 điểm) Sắp xếp mảng a theo thứ tự giảm dần và hiển thị kết quả (không sử dụng hàm sắp xếp có sẵn trong java).
+Lời giải:
+import java.util.Scanner;
+
+public class XuLyMang {
+
+    // (a) Hàm nhập mảng
+    public static void nhapMang(int[] a, Scanner sc) {
+        System.out.println("Bắt đầu nhập mảng:");
+        for (int i = 0; i < a.length; i++) {
+            System.out.print("a[" + i + "] = ");
+            a[i] = sc.nextInt();
+        }
+    }
+
+    // (b) Hàm xuất mảng
+    public static void xuatMang(int[] a) {
+        for (int i = 0; i < a.length; i++) {
+            System.out.print(a[i] + " ");
+        }
+        System.out.println(); // Xuống dòng
+    }
+
+    // (c) Hàm sắp xếp giảm dần (Sử dụng thuật toán Bubble Sort)
+    public static void sapXepGiamDan(int[] a) {
+        int n = a.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                // Nếu phần tử đứng trước nhỏ hơn phần tử đứng sau -> hoán đổi
+                if (a[j] < a[j + 1]) {
+                    int temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    // Hàm main để chạy chương trình
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Nhập số phần tử của mảng (n): ");
+        int n = sc.nextInt();
+        
+        // Khởi tạo mảng
+        int[] a = new int[n];
+        
+        // (a) Gọi hàm nhập
+        nhapMang(a, sc);
+        
+        // (b) Gọi hàm xuất mảng vừa nhập
+        System.out.print("Mảng vừa nhập là: ");
+        xuatMang(a);
+        
+        // (c) Gọi hàm sắp xếp
+        sapXepGiamDan(a);
+        
+        // Hiển thị kết quả sau khi sắp xếp
+        System.out.print("Mảng sau khi sắp xếp giảm dần: ");
+        xuatMang(a);
+        
+        sc.close();
+    }
+}
+Câu 7 (2.0 điểm)
+Đề bài: Viết hàm đếm số lần xuất hiện ký tự ‘a’ trong chuỗi cho trước.
+Lời giải:
+public class DemKyTu {
+
+    /**
+     * Hàm đếm số lần xuất hiện của ký tự 'a' trong một chuỗi.
+     * @param str Chuỗi đầu vào
+     * @return Số lần 'a' xuất hiện
+     */
+    public static int demKyTuA(String str) {
+        int count = 0;
+        
+        // Kiểm tra nếu chuỗi là null hoặc rỗng
+        if (str == null || str.isEmpty()) {
+            return 0;
+        }
+        
+        // Duyệt qua từng ký tự của chuỗi
+        for (int i = 0; i < str.length(); i++) {
+            // Nếu ký tự tại vị trí i là 'a'
+            if (str.charAt(i) == 'a') {
+                count++;
+            }
+        }
+        
+        return count;
+    }
+
+    // Hàm main để kiểm thử
+    public static void main(String[] args) {
+        String s1 = "java programming";
+        String s2 = "Dai hoc Dong A"; // Có 'a' thường
+        String s3 = "banana";
+        
+        System.out.println("Chuỗi '" + s1 + "' có " + demKyTuA(s1) + " ký tự 'a'");
+        System.out.println("Chuỗi '" + s2 + "' có " + demKyTuA(s2) + " ký tự 'a'");
+        System.out..println("Chuỗi '" + s3 + "' có " + demKyTuA(s3) + " ký tự 'a'");
+    }
+}
+Câu 8 (2.0 điểm)
+Đề bài: Viết chương trình hoán đổi 4 bit cao và 4 bit thấp của một số n kiểu byte. Ví dụ: byte n = 22, biểu diễn nhị phân: 00010110.
+• 4 bit cao: 0001 và 4 bit thấp: 0110.
+• Sau khi hoán đổi: 01100001, giá trị bằng 97.
+Lời giải: Chúng ta sẽ sử dụng các toán tử bitwise (&, |, <<, >>) để giải bài này.
+public class HoanDoiBit {
+
+    /**
+     * Hàm hoán đổi 4 bit cao và 4 bit thấp của một số byte.
+     * @param n Số byte ban đầu
+     * @return Số byte sau khi đã hoán đổi
+     */
+    public static byte hoanDoi4Bit(byte n) {
+        // 1. Tách 4 bit cao: (n & 0xF0)
+        //    n = 00010110
+        // 0xF0 = 11110000
+        //  & -> 00010000
+        int highBits = (n & 0xF0); 
+
+        // 2. Tách 4 bit thấp: (n & 0x0F)
+        //    n = 00010110
+        // 0x0F = 00001111
+        //  & -> 00000110
+        int lowBits = (n & 0x0F);
+
+        // 3. Dịch 4 bit cao sang phải 4 vị trí (để thành 4 bit thấp mới)
+        // 00010000 >> 4 = 00000001
+        int newLow = highBits >> 4;
+        
+        // 4. Dịch 4 bit thấp sang trái 4 vị trí (để thành 4 bit cao mới)
+        // 00000110 << 4 = 01100000
+        int newHigh = lowBits << 4;
+
+        // 5. Kết hợp 2 phần lại bằng toán tử OR
+        // 01100000 | 00000001 = 01100001 (là 97)
+        // Ép kiểu kết quả về byte
+        return (byte) (newHigh | newLow);
+    }
+
+    // Hàm main để chạy chương trình
+    public static void main(String[] args) {
+        byte n = 22; 
+        
+        // In ra dạng nhị phân 8-bit của số 22
+        // (n & 0xFF) để đảm bảo xử lý đúng với số âm (nếu có)
+        String binaryString = String.format("%8s", Integer.toBinaryString(n & 0xFF)).replace(' ', '0');
+        System.out.println("Số ban đầu: " + n + " (Nhị phân: " + binaryString + ")"); 
+
+        // Gọi hàm hoán đổi
+        byte ketQua = hoanDoi4Bit(n);
+        
+        // In ra dạng nhị phân 8-bit của kết quả (97)
+        String resultBinaryString = String.format("%8s", Integer.toBinaryString(ketQua & 0xFF)).replace(' ', '0');
+        System.out.println("Số sau khi hoán đổi: " + ketQua + " (Nhị phân: " + resultBinaryString + ")"); 
+    }
+}
+
+
+ĐỀ 02
+Phần I. LOGIC VÀ ĐỌC HIỂU MÃ NGUỒN
+Câu 1 (0.5 điểm)
+Đề bài:
+int n;
+System.out.print(n);
+Lời giải:
+• Lỗi: Đoạn chương trình trên có lỗi khi biên dịch.
+• Giải thích: Biến n là một biến cục bộ (local variable) đã được khai báo nhưng chưa được khởi tạo giá trị (uninitialized). Java không cho phép sử dụng một biến cục bộ khi nó chưa được gán giá trị.
+• Sửa lỗi:
+  int n = 0; // Gán một giá trị mặc định, ví dụ 0
+System.out.print(n);
+Câu 2 (0.5 điểm)
+Đề bài:
+int n = 10;
+int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+for(int i = 0; i < n; i++){
+      if(i > 4) {
+              break;
+      }
+      System.out.print(arr[i] + " ");
+}
+Lời giải:
+• Kết quả:
+  10 20 30 40 50 
+• Giải thích:
+1. Vòng lặp for chạy với biến i bắt đầu từ 0.
+2. Khi i = 0, 1, 2, 3, 4, điều kiện if(i > 4) là sai (false). Lệnh System.out.print được thực thi, in ra giá trị arr[i].
+3. Khi i = 5, điều kiện if(i > 4) là đúng (true). Lệnh break được thực thi, khiến vòng lặp kết thúc ngay lập tức.
+4. Do đó, chương trình chỉ in ra 5 phần tử đầu tiên (từ chỉ số 0 đến 4).
+Câu 3 (0.5 điểm)
+Đề bài:
+public class HoanDoi{
+       public static void main(String[] args) {
+               int a = 5, b = 10;
+               swapNumbers(a, b);
+               System.out.println("a=" + a + ", b=" + b);
+      }
+      public static void swapNumbers(int x, int y){
+              int temp = x;//tạo biến trung gian
+              x = y;
+              y = temp;
+       }
+}
+Lời giải:
+• Kết quả:
+  a=5, b=10
+• Giải thích: Giá trị của a và b KHÔNG đổi cho nhau. Lý do là trong Java, các kiểu dữ liệu nguyên thủy (như int) được truyền vào hàm theo cơ chế truyền tham trị (pass-by-value).
+o Khi gọi swapNumbers(a, b), Java tạo ra hai bản sao (copy) của giá trị a (là 5) và b (là 10) rồi gán cho hai biến cục bộ x và y bên trong hàm swapNumbers.
+o Mọi thao tác hoán đổi x = y; và y = temp; chỉ diễn ra trên hai bản sao này.
+o Các biến a và b gốc trong hàm main hoàn toàn không bị ảnh hưởng.
+Câu 4 (0.5 điểm)
+Đề bài:
+int x = 10;
+int y = (x++ > 10) ? 5 : 10;
+System.out.print(y);
+Lời giải:
+• Giá trị của y: y có giá trị là 10.
+• Giải thích:
+1. Biểu thức điều kiện là (x++ > 10).
+2. x++ là toán tử tăng sau (post-increment). Nghĩa là Java sẽ sử dụng giá trị hiện tại của x (là 10) để thực hiện phép so sánh, sau đó mới tăng giá trị của x lên 11.
+3. Vì vậy, phép so sánh được thực hiện là 10 > 10.
+4. Phép so sánh 10 > 10 là sai (false).
+5. Vì biểu thức điều kiện là sai, toán tử ba ngôi (ternary operator) sẽ trả về giá trị sau dấu hai chấm (:), tức là 10.
+
+Phần II. VIẾT CHƯƠNG TRÌNH
+Câu 5 (2.0 điểm)
+Đề bài: Xây dựng hàm tìm giá trị lớn nhất trong 3 số nguyên cho trước.
+Lời giải:
+public class GiaiToan {
+
+    /**
+     * Hàm tìm giá trị lớn nhất trong 3 số nguyên.
+     */
+    public static int timMax(int a, int b, int c) {
+        // Giả sử a là lớn nhất ban đầu
+        int max = a;
+        
+        // So sánh max với b
+        if (b > max) {
+            max = b;
+        }
+        
+        // So sánh max với c
+        if (c > max) {
+            max = c;
+        }
+        
+        return max;
+    }
+}
+Câu 6 (2.0 điểm)
+Đề bài: Cho mảng số nguyên a có n phần tử. Viết chương trình thực hiện các thao tác:
+a) Viết hàm nhập giá trị cho từng phần tử mảng a.
+b) Viết hàm xuất các phần tử trong mảng a.
+c) Sắp xếp mảng a theo thứ tự giảm dần và hiển thị kết quả (không dùng hàm có sẵn).
+Lời giải:
+import java.util.Scanner;
+
+public class XuLyMang {
+
+    /**
+     * a) Hàm nhập giá trị cho mảng a.
+     */
+    public static void nhapMang(int[] a, Scanner sc) {
+        System.out.println("Bắt đầu nhập mảng:");
+        for (int i = 0; i < a.length; i++) {
+            System.out.print("a[" + i + "] = ");
+            a[i] = sc.nextInt();
+        }
+    }
+
+    /**
+     * b) Hàm xuất các phần tử trong mảng a.
+     */
+    public static void xuatMang(int[] a) {
+        for (int i = 0; i < a.length; i++) {
+            System.out.print(a[i] + " ");
+        }
+        System.out.println(); // Xuống dòng
+    }
+
+    /**
+     * c) Hàm sắp xếp mảng a theo thứ tự giảm dần.
+     * (Sử dụng thuật toán Sắp xếp nổi bọt - Bubble Sort)
+     */
+    public static void sapXepGiamDan(int[] a) {
+        int n = a.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                // Nếu phần tử đứng trước nhỏ hơn phần tử đứng sau -> hoán đổi
+                if (a[j] < a[j + 1]) {
+                    int temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    // Hàm main để kiểm thử
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Nhập số phần tử của mảng (n): ");
+        int n = sc.nextInt();
+        
+        int[] a = new int[n];
+        
+        nhapMang(a, sc); // Gọi hàm (a)
+        
+        System.out.print("Mảng vừa nhập là: ");
+        xuatMang(a); // Gọi hàm (b)
+        
+        sapXepGiamDan(a); // Gọi hàm (c)
+        
+        System.out.print("Mảng sau khi sắp xếp giảm dần: ");
+        xuatMang(a); // Hiển thị kết quả 
+        
+        sc.close();
+    }
+}
+Câu 7 (2.0 điểm)
+Đề bài: Viết hàm đếm số lần xuất hiện ký tự ‘a’ trong chuỗi cho trước.
+Lời giải:
+public class DemKyTu {
+
+    /**
+     * Hàm đếm số lần xuất hiện của ký tự 'a' trong chuỗi.
+     */
+    public static int demKyTuA(String str) {
+        int count = 0;
+        
+        // Kiểm tra nếu chuỗi là null hoặc rỗng
+        if (str == null || str.isEmpty()) {
+            return 0;
+        }
+        
+        // Duyệt qua từng ký tự của chuỗi
+        for (int i = 0; i < str.length(); i++) {
+            // Nếu ký tự tại vị trí i là 'a'
+            if (str.charAt(i) == 'a') {
+                count++;
+            }
+        }
+        
+        return count;
+    }
+}
+Câu 8 (2.0 điểm)
+Đề bài: Viết chương trình hoán đổi 4 bit cao và 4 bit thấp của một số n kiểu byte. Ví dụ: byte n = 22, nhị phân là 00010110.
+• 4 bit cao: 0001
+• 4 bit thấp: 0110 Sau khi hoán đổi: 01100001 (giá trị 97).
+Lời giải: Chúng ta sẽ sử dụng các toán tử bitwise (&, |, <<, >>) để giải bài này.
+public class HoanDoiBit {
+
+    /**
+     * Hàm hoán đổi 4 bit cao và 4 bit thấp của một số byte.
+     */
+    public static byte hoanDoi4Bit(byte n) {
+        // Ví dụ với n = 22 (00010110)
+        
+        // 1. Tách 4 bit cao: (n & 0xF0)
+        //    n = 00010110
+        // 0xF0 = 11110000 (Toán tử &)
+        //      ----------------
+        //         00010000  (Đây là highBits)
+        int highBits = (n & 0xF0); 
+
+        // 2. Tách 4 bit thấp: (n & 0x0F)
+        //    n = 00010110
+        // 0x0F = 00001111 (Toán tử &)
+        //      ----------------
+        //         00000110  (Đây là lowBits)
+        int lowBits = (n & 0x0F);
+
+        // 3. Dịch 4 bit cao sang phải 4 vị trí (>> 4)
+        // 00010000 >> 4 = 00000001 (Đây là newLow)
+        int newLow = highBits >> 4;
+        
+        // 4. Dịch 4 bit thấp sang trái 4 vị trí (<< 4)
+        // 00000110 << 4 = 01100000 (Đây là newHigh)
+        int newHigh = lowBits << 4;
+
+        // 5. Kết hợp 2 phần lại bằng toán tử OR (|)
+        //    01100000 (newHigh)
+        //    00000001 (newLow) (Toán tử |)
+        //      ----------------
+        //    01100001 (Kết quả là 97) 
+        
+        // Ép kiểu kết quả về byte
+        return (byte) (newHigh | newLow);
+    }
+}
+
+
+ĐỀ 03
+Phần I. LOGIC VÀ ĐỌC HIỂU MÃ NGUỒN
+Câu 1 (0.5 điểm)
+Đề bài: Đoạn code sau khi chạy chương trình có lỗi không? Giải thích và sửa lỗi.
+int[] arr = new int[10]; 
+for(int i = 0; i <= 10; i++){ 
+      System.out.print(arr[i] + " "); 
+} 
+Lời giải:
+• Lỗi: Đoạn chương trình trên CÓ LỖI khi chạy (runtime error).
+• Giải thích:
+o int[] arr = new int[10]; tạo ra một mảng có 10 phần tử.
+o Các chỉ số (index) hợp lệ của mảng này là từ 0 đến 9.
+o Vòng lặp for(int i = 0; i <= 10; i++) chạy từ i = 0 cho đến i = 10.
+o Khi i = 10, chương trình cố gắng truy cập arr[10], là một chỉ số không hợp lệ (nằm ngoài phạm vi của mảng).
+o Lỗi này sẽ gây ra một ArrayIndexOutOfBoundsException (Ngoại lệ truy cập ngoài giới hạn mảng).
+• Sửa lỗi: Sửa điều kiện lặp từ i <= 10 thành i < 10 (hoặc i < arr.length):
+  int[] arr = new int[10];
+// Sửa điều kiện lặp
+for(int i = 0; i < 10; i++){ 
+      System.out.print(arr[i] + " ");
+}
+Câu 2 (0.5 điểm)
+Đề bài: Cho đoạn code bên dưới, sau khi chạy chương trình in ra những giá trị nào? Giải thích.
+int n = 10; 
+int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100}; 
+for(int i = 0; i < n; i++){ 
+      if(i <= 4) { 
+              continue; 
+      } 
+      System.out.print(arr[i] + " "); 
+} 
+
+
+Lời giải:
+• Kết quả (Giá trị in ra):
+  60 70 80 90 100 
+• Giải thích:
+o Vòng lặp for chạy với i từ 0 đến 9.
+o Lệnh if(i <= 4) sẽ đúng khi i có giá trị là 0, 1, 2, 3, và 4.
+o Khi điều kiện này đúng, lệnh continue; được thực thi. Lệnh continue có nghĩa là “bỏ qua phần còn lại của vòng lặp hiện tại và chuyển ngay sang vòng lặp tiếp theo (tăng i lên)”.
+o Do đó, lệnh System.out.print(arr[i] + " "); bị bỏ qua khi i = 0, 1, 2, 3, 4.
+o Khi i = 5, 6, 7, 8, 9, điều kiện if(i <= 4) là sai. Lệnh continue không chạy, và lệnh System.out.print được thực thi, in ra các giá trị arr[5] (60), arr[6] (70), arr[7] (80), arr[8] (90), và arr[9] (100).
+Câu 3 (0.5 điểm)
+Đề bài: Cho chương trình bên dưới. Chương trình bên dưới in ra hình gì? Giải thích?
+public class InHinh{ 
+        public static void main(String[] args) { 
+               int n = 3; 
+               for (int i = 1; i <= n; i++) { 
+                       for (int j = 1; j <= n; j++) { 
+                           System.out.print("* "); 
+                       }, 
+                       System.out.println();
+               }, 
+        },} 
+Lời giải:
+• Hình in ra: Chương trình in ra một hình vuông 3x3 được tạo bởi các dấu sao.
+  * * * 
+  * * * 
+  * * *
+• Giải thích:
+o Vòng lặp for bên ngoài (biến i) chạy 3 lần (khi i = 1, 2, 3). Vòng lặp này điều khiển số dòng (rows).
+o Với mỗi lần lặp của vòng lặp ngoài, vòng lặp for bên trong (biến j) chạy 3 lần (khi j = 1, 2, 3). Vòng lặp này điều khiển số cột (columns) trên mỗi dòng.
+o Mỗi lần lặp của vòng lặp bên trong, System.out.print("* "); được gọi, in ra một dấu sao và một khoảng trắng.
+o Sau khi vòng lặp bên trong kết thúc (đã in đủ 3 dấu sao trên 1 dòng), lệnh System.out.println(); được gọi để xuống dòng mới.
+o Quá trình này lặp lại 3 lần (do vòng lặp ngoài), tạo ra 3 dòng, mỗi dòng có 3 dấu sao.
+Câu 4 (0.5 điểm)
+Đề bài: Tính giá trị của y bằng bao nhiêu?
+int x = 10; 
+int y = (++x > 10) ? 5 : 10; 
+System.out.print(y);
+Lời giải:
+• Giá trị của y: y có giá trị là 5.
+• Giải thích:
+1. Biểu thức điều kiện là (++x > 10).
+2. ++x là toán tử tăng trước (pre-increment). Nghĩa là Java sẽ trước tiên tăng giá trị của x lên (từ 10 lên 11), sau đó mới sử dụng giá trị mới (là 11) cho phép so sánh.
+3. Vì vậy, phép so sánh được thực hiện là 11 > 10.
+4. Phép so sánh 11 > 10 là đúng (true).
+5. Vì biểu thức điều kiện là đúng, toán tử ba ngôi (ternary operator) sẽ trả về giá trị trước dấu hai chấm (:), tức là 5.
+
+Phần II. VIẾT CHƯƠNG TRÌNH
+Câu 5 (2.0 điểm)
+Đề bài: Xây dựng hàm tìm giá trị nhỏ nhất trong 3 số nguyên cho trước.
+Lời giải:
+public class TimMin {
+
+    /**
+     * Hàm tìm giá trị nhỏ nhất trong 3 số nguyên.
+     * @param a Số nguyên thứ nhất
+     * @param b Số nguyên thứ hai
+     * @param c Số nguyên thứ ba
+     * @return Giá trị nhỏ nhất trong 3 số
+     */
+    public static int timMin(int a, int b, int c) {
+        // Giả sử a là nhỏ nhất ban đầu
+        int min = a;
+        
+        // So sánh min với b
+        if (b < min) {
+            min = b;
+        }
+        
+        // So sánh min với c
+        if (c < min) {
+            min = c;
+        }
+        
+        return min;
+    }
+}
+Câu 6 (2.0 điểm)
+Đề bài: Cho mảng số nguyên a có n phần tử. Viết chương trình thực hiện các thao tác:
+a) (0.5 điểm) Viết hàm nhập giá trị cho từng phần tử mảng a.
+b) (0.5 điểm) Viết hàm xuất các phần tử trong mảng a.
+c) (1.0 điểm) Sắp xếp mảng a theo thứ tự tăng dần và hiển thị kết quả (không sử dụng hàm sắp xếp có sẵn trong java).
+Lời giải:
+import java.util.Scanner;
+
+public class XuLyMangTangDan {
+
+    /**
+     * a) Hàm nhập giá trị cho mảng a.
+     */
+    public static void nhapMang(int[] a, Scanner sc) {
+        System.out.println("Bắt đầu nhập mảng:");
+        for (int i = 0; i < a.length; i++) {
+            System.out.print("a[" + i + "] = ");
+            a[i] = sc.nextInt();
+        }
+    }
+
+    /**
+     * b) Hàm xuất các phần tử trong mảng a.
+     */
+    public static void xuatMang(int[] a) {
+        for (int i = 0; i < a.length; i++) {
+            System.out.print(a[i] + " ");
+        }
+        System.out.println(); // Xuống dòng
+    }
+
+    /**
+     * c) Hàm sắp xếp mảng a theo thứ tự tăng dần.
+     * (Sử dụng thuật toán Sắp xếp nổi bọt - Bubble Sort)
+     */
+    public static void sapXepTangDan(int[] a) {
+        int n = a.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                // Nếu phần tử đứng trước LỚN HƠN phần tử đứng sau -> hoán đổi
+                if (a[j] > a[j + 1]) {
+                    int temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    // Hàm main để kiểm thử
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Nhập số phần tử của mảng (n): ");
+        int n = sc.nextInt();
+        
+        int[] a = new int[n];
+        
+        nhapMang(a, sc); // Gọi hàm (a)
+        
+        System.out.print("Mảng vừa nhập là: ");
+        xuatMang(a); // Gọi hàm (b)
+        
+        sapXepTangDan(a); // Gọi hàm (c)
+        
+        System.out.print("Mảng sau khi sắp xếp tăng dần: ");
+        xuatMang(a); // Hiển thị kết quả
+        
+        sc.close();
+    }
+}
+Câu 7 (2.0 điểm)
+Đề bài: Viết hàm thay thế ký tự ‘a’ xuất hiện trong chuỗi cho trước thành ký tự ‘x’.
+Lời giải: (Cách giải này xây dựng một chuỗi mới, thể hiện kỹ thuật lập trình tốt hơn là dùng hàm replace có sẵn)
+public class ThayTheKyTu {
+
+    /**
+     * Hàm thay thế mọi ký tự 'a' trong chuỗi str thành 'x'.
+     * @param str Chuỗi đầu vào
+     * @return Chuỗi mới đã được thay thế
+     */
+    public static String thayTheKyTu(String str) {
+        if (str == null) {
+            return null;
+        }
+        
+        // Sử dụng StringBuilder để xây dựng chuỗi mới hiệu quả
+        StringBuilder sb = new StringBuilder();
+        
+        // Duyệt qua từng ký tự của chuỗi
+        for (int i = 0; i < str.length(); i++) {
+            char kyTuHienTai = str.charAt(i);
+            
+            // Nếu là 'a' thì thay bằng 'x'
+            if (kyTuHienTai == 'a') {
+                sb.append('x');
+            } else {
+                // Nếu không thì giữ nguyên
+                sb.append(kyTuHienTai);
+            }
+        }
+        
+        return sb.toString();
+    }
+}
+Câu 8 (2.0 điểm)
+Đề bài: Viết chương trình hoán đổi các bit chẵn và bit lẻ của một số nguyên, cụ thể (hoán đổi bit thứ 0 và bit thứ 1, hoán đổi bit thứ 2 và bit thứ 3, … cho nhau). Ví dụ: input n = 10 (nhị phân 1010), sau khi hoán đổi output: 0101 (giá trị 5). Nguyên mẫu hàm: public static int swapOddEvenBits(int n).
+Lời giải: Chúng ta sẽ sử dụng các toán tử bitwise (&, |, <<, >>>) để giải bài này.
+1. Tách các bit lẻ (odd): Dùng mặt nạ (mask) 0xAAAAAAAA (nhị phân là ...10101010). Phép & sẽ giữ lại tất cả các bit ở vị trí lẻ (1, 3, 5, …).
+2. Tách các bit chẵn (even): Dùng mặt nạ (mask) 0x55555555 (nhị phân là ...01010101). Phép & sẽ giữ lại tất cả các bit ở vị trí chẵn (0, 2, 4, …).
+3. Dịch chuyển:
+o Dịch các bit lẻ đã tách sang phải 1 vị trí (>>> 1). (Bit 1 -> 0, Bit 3 -> 2, …)
+o Dịch các bit chẵn đã tách sang trái 1 vị trí (<< 1). (Bit 0 -> 1, Bit 2 -> 3, …)
+4. Kết hợp: Dùng toán tử | (OR) để gộp hai kết quả lại.
+public class HoanDoiBitChanLe {
+
+    /**
+     * Hoán đổi các bit chẵn và bit lẻ của số nguyên n.
+     * Ví dụ: n = 10 (1010) -> 5 (0101)
+     */
+    public static int swapOddEvenBits(int n) { [cite: 74]
+        
+        // 1. Lấy tất cả các bit ở vị trí chẵn (0, 2, 4...)
+        // Mask 0x55555555 là ...0101010101010101
+        int evenBits = n & 0x55555555;
+        
+        // 2. Lấy tất cả các bit ở vị trí lẻ (1, 3, 5...)
+        // Mask 0xAAAAAAAA là ...1010101010101010
+        int oddBits = n & 0xAAAAAAAA;
+        
+        // 3. Dịch các bit chẵn sang trái 1 vị trí (từ chẵn -> lẻ)
+        int shiftedEven = evenBits << 1;
+        
+        // 4. Dịch các bit lẻ sang phải 1 vị trí (từ lẻ -> chẵn)
+        // Dùng '>>>' (unsigned right shift) để tránh lỗi với số âm
+        int shiftedOdd = oddBits >>> 1;
+        
+        // 5. Kết hợp lại bằng toán tử OR
+        return (shiftedEven | shiftedOdd);
+    }
+
+    // Hàm main để kiểm thử
+    public static void main(String[] args) {
+        int n = 10; [cite: 73]
+        System.out.println("Ban đầu: n = " + n + " (Nhị phân: " + Integer.toBinaryString(n) + ")");
+        
+        int ketQua = swapOddEvenBits(n);
+        
+        System.out.println("Sau khi hoán đổi: n = " + ketQua + " (Nhị phân: " + Integer.toBinaryString(ketQua) + ")"); // Sẽ in ra 5 
+    }
+}
